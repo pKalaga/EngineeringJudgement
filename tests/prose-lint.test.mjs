@@ -27,6 +27,7 @@ test("linter flags objective prose friction while skipping frontmatter, code blo
   assert.deepEqual(
     [...rules].sort(),
     [
+      "ambiguous_and_or",
       "expletive_opening",
       "latin_abbreviation",
       "minimizer",

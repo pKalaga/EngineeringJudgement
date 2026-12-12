@@ -1,12 +1,21 @@
 # EngineeringJudgement
 
-Evidence-first engineering skills and zero-dependency deterministic analysis
-CLIs for engineers and AI coding assistants. Use the baseline skill to structure
-decisions, run local CLIs for repeatable accounting, and load a specialist only
-when its trigger applies.
+AI coding assistants routinely jump to fixes without reproducing root causes,
+write mock-heavy tests that pass when production breaks, miscount nested
+performance traces or transitive dependency cycles, and hide missing checks
+behind confident prose. Prompt-only rulebooks help frame decisions, but prose
+alone cannot perform repeatable accounting reliably.
 
-The repository ships three standalone layers with no package installation,
-daemon, or agent framework:
+**EngineeringJudgement** gives engineers and AI coding assistants one portable,
+MIT-licensed toolkit that pairs evidence-first judgment skills with offline,
+zero-dependency deterministic CLIs. Use it in any codebase to separate human or
+agent judgment from repeatable calculation.
+
+**What this repository is not:** It is not an agent daemon, runtime framework,
+hosted service, or replacement for your repository's own build, test runner, or
+CI pipeline.
+
+It ships three standalone layers that require no package installation:
 
 - **Skills and prompts (`skills/`):** Original baseline and writing skills plus
   pinned MIT-licensed upstream snapshots.
@@ -113,8 +122,13 @@ support files and upstream `LICENSE`.
 ## Install a skill
 
 Copy the skill folder you want into a skill directory that your assistant
-supports, keeping its `LICENSE` and support files intact. If your host reads
-`~/.agents/skills`, run from this repository's root:
+supports, keeping its `LICENSE` and support files intact.
+
+**Warning:** Copying into an existing skill directory merges or overwrites
+local files without prompting. Check whether the target folder already exists
+and compare both versions before running `cp -R`.
+
+If your host reads `~/.agents/skills`, run from this repository's root:
 
 ```sh
 mkdir -p ~/.agents/skills
@@ -122,11 +136,10 @@ cp -R skills/engineering-judgement ~/.agents/skills/
 cp LICENSE ~/.agents/skills/engineering-judgement/LICENSE
 ```
 
-If that destination already exists, compare the two folders first so you do not
-mix versions. Follow your host's documentation for discovery and activation.
-Check tool prerequisites before using a skill: `acquire-codebase-knowledge`
-needs Python and Git, and `requesting-code-review` assumes a host that can
-launch an independent reviewer.
+Follow your host's documentation for discovery and activation. Check tool
+prerequisites before using a skill: `acquire-codebase-knowledge` needs Python
+and Git, and `requesting-code-review` assumes a host that can launch an
+independent reviewer.
 
 ## Practice and learning
 

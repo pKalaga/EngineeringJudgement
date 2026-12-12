@@ -58,6 +58,11 @@ const RULES = [
     suggestion: "Use a shorter direct verb or connector ('use', 'help', 'to', 'because', 'now', 'decide', 'compare', 'validate').",
   },
   {
+    id: "ambiguous_and_or",
+    pattern: /\band\/or\b/gi,
+    suggestion: "Replace 'and/or' with 'A, B, or both', or split into explicit conditions.",
+  },
+  {
     id: "non_inclusive_term",
     pattern: /\b(?:whitelists?|whitelisted|blacklists?|blacklisted|sanity checks?|dummy values?|master\/slave)\b/gi,
     suggestion: "Prefer neutral terminology ('allowlist', 'denylist', 'smoke check', 'placeholder', 'main/replica').",

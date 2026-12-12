@@ -43,7 +43,10 @@ the [GitLab Documentation Style Guide](https://docs.gitlab.com/development/docum
 the [Microsoft Writing Style Guide](https://learn.microsoft.com/en-us/style-guide/welcome/),
 [GOV.UK Content Design](https://guidance.publishing.service.gov.uk/),
 [U.S. Federal Plain Language Guidelines](https://github.com/GSA/plainlanguage.gov),
-ISO 24495-1:2023, ASD-STE100, William Zinsser's *On Writing Well*,
+ISO 24495-1:2023, ISO/IEC/IEEE 26514:2022, ISO/IEC/IEEE 26513:2026,
+ISO/IEC/IEEE 26515:2018, ISO/IEC/IEEE 29148:2018, ISO/IEC/IEEE 42010:2022,
+ISO/IEC/IEEE 15289:2019, IEC/IEEE 82079-1:2019, ISO 704:2022, ISO 8601,
+ASD-STE100, William Zinsser's *On Writing Well*,
 [Wikipedia's "Signs of AI writing"](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing),
 and [Vale's](https://github.com/errata-ai/vale) prose-linting concepts. These
 citations do not claim formal certification or grant rights to those sources.

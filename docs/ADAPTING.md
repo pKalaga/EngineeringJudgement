@@ -1,10 +1,15 @@
 # Adapting EngineeringJudgement to Another Repository
 
+Hardcoding one team's build system, telemetry schema, or issue tracker into a
+generic toolkit makes it brittle to upgrade and impossible to reuse across
+projects. This guide is for maintainers integrating `EngineeringJudgement` into
+another codebase or assistant harness.
+
 Keep `EngineeringJudgement` read-only (or vendored at a pinned commit) and
-connect your repository at the data boundary instead of hardcoding your build
-tool, telemetry schema, issue tracker, or review process into these core CLIs.
-See the [determinism contract](./DETERMINISM.md) for exit codes and output
-guarantees.
+connect your repository at the data boundary. This guide covers input/output
+integration only; your repository still owns execution, credentials, and
+product conventions. See the [determinism contract](./DETERMINISM.md) for exit
+codes and output guarantees.
 
 ## Integration boundary
 

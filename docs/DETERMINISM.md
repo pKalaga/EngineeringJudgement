@@ -1,6 +1,12 @@
 # Determinism and Epistemic Contract
 
-`EngineeringJudgement` separates repeatable computation from engineering judgment:
+Language models drift when performing arithmetic, graph traversal, interval
+merging, or test-result accounting by hand, and they often turn missing data
+into confident summaries. This contract defines the rules that every CLI under
+`tools/` enforces in code so engineers and downstream harnesses get repeatable,
+honest outputs.
+
+`EngineeringJudgement` draws one strict boundary:
 
 - **Deterministic CLIs (`tools/*.mjs`)** validate structured inputs, merge
   intervals, trace dependency paths, detect cycles, tally test outcomes, check

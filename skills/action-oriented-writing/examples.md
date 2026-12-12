@@ -211,3 +211,56 @@ Expected output:
 
 Judgment: Spend a few extra words when they remove noun-stack decoding or
 garden-path parsing. Do not invent why authentication or the patch failed.
+
+## 13. Open a README with problem, audience, and scope before implementation
+
+Task: Rewrite the opening of a CLI repository README.
+Context: Developers often miss breaking transitive package updates in monorepos and waste hours debugging broken builds. `depcheck-cli` scans local `package.json` files offline and prints reverse-reachability paths and dependency cycles. It is for JavaScript/TypeScript maintainers; it does not install or upgrade packages.
+
+Draft:
+> `depcheck-cli` is a zero-dependency Node.js CLI implementing Tarjan's SCC algorithm, BFS reverse reachability, and a custom semver evaluator.
+
+Expected output:
+> Changing a shared package in a monorepo often breaks downstream consumers silently or gets blocked by hidden dependency cycles.
+>
+> `depcheck-cli` helps JavaScript and TypeScript maintainers trace affected local consumers and dependency cycles offline from `package.json` files. It does not install, fetch, or upgrade packages.
+
+Judgment: State the reader's problem, audience, and scope boundary before
+naming algorithms or implementation internals.
+
+## 14. Place a destructive warning before the command
+
+Task: Fix the order of a backup-restore instruction.
+Context: `db-restore backup.sql` drops and replaces every table in the target database. Operators should run `db-backup` first if they need the current state.
+
+Draft:
+> Run `db-restore backup.sql` against the target database.
+>
+> Note: This command permanently drops all existing tables; take a backup first.
+
+Expected output:
+> **Warning:** `db-restore` permanently drops and replaces all existing tables in the target database. Run `db-backup` first if you need to keep the current state.
+>
+> Run:
+>
+> ```sh
+> db-restore backup.sql
+> ```
+
+Judgment: A warning placed after a destructive command arrives too late. State
+the consequence and avoidance step before the command.
+
+## 15. Turn a bundled, vague requirement into singular verifiable requirements
+
+Task: Rewrite a specification requirement for a file exporter.
+Context: The exporter writes UTF-8 JSON to stdout by default, or to a file when `--output` is passed. If the target file already exists without `--force`, it must exit with code `3` without modifying the file.
+
+Draft:
+> The exporter must be fast, user-friendly, and safely write JSON to stdout and/or a file without overwriting data as needed.
+
+Expected output:
+> 1. The exporter must write UTF-8 JSON to `stdout` when `--output` is omitted.
+> 2. When `--output <path>` is passed and the file exists without `--force`, the exporter must leave the file unchanged and exit with code `3`.
+
+Judgment: Split bundled obligations, cut untestable adjectives (`fast`,
+`user-friendly`, `as needed`) and `and/or`, and state exact observable behavior.

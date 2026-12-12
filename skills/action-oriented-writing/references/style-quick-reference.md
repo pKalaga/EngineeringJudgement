@@ -6,11 +6,12 @@ Load this lookup when authoring or revising developer docs, error messages, runb
 
 | Mode | Reader's goal | Must include | Keep out |
 |---|---|---|---|
+| **Overview / README / Proposal** | Decide whether this solves their problem | Problem statement, intended audience, explicit in/out scope, smallest working example + output, next steps | Feature lists before stating the problem, unverified claims |
 | **Reply / Decision** | Act, approve, or unblock | Answer or failure first, required decision/action, verified evidence, limits | Repeated thread history, ceremonial wrappers |
-| **How-to / Runbook** | Complete a specific task | Prerequisites, permissions, numbered steps (`condition -> command`), verification check, recovery | Architectural history, teaching fundamentals |
-| **Reference** | Look up exact behavior | Present-tense contract, smallest working example + expected output, parameter/exit-code tables, errors | Long narratives, tutorials, promotional framing |
+| **How-to / Runbook** | Complete a specific task | Prerequisites, permissions, pre-action hazard warnings, numbered steps (`condition -> command`), verification check, recovery | Architectural history, teaching fundamentals |
+| **Reference / Specification** | Look up exact behavior or obligations | Present-tense contract, singular verifiable requirements, smallest working example + expected output, parameter/exit-code tables, errors | Long narratives, tutorials, vague qualifiers (`fast`, `and/or`) |
 | **Tutorial** | Build skill safely | Concrete finished result, minimal guided steps, working feedback at each step | Exhaustive option matrices, edge-case detours |
-| **Explanation / Engineering Post** | Understand why and tradeoffs | Problem and stakes, mental model or diagram, rejected alternatives, minimal mechanism, measured result and limits | Step-by-step installation boilerplate, unverified victory laps |
+| **Explanation / Architecture / Engineering Post** | Understand why and tradeoffs | Problem and stakes, stakeholder concerns, mental model or diagram, rejected alternatives and rationale, minimal mechanism, measured result and invalidation limits | Step-by-step installation boilerplate, unverified victory laps |
 
 ## Friction replacements
 
@@ -20,6 +21,8 @@ Load this lookup when authoring or revising developer docs, error messages, runb
 | `There is a flag that...`, `There are three reasons...` | Name the actor and verb (`The CLI accepts...`) | Cuts dummy subjects and starts with real meaning |
 | `This causes timeouts.` | `This retry loop causes timeouts.` | Resolves ambiguous bare pronouns |
 | `Since the cache expired, latency rose.` | `Because the cache expired, latency rose.` | Keeps `since` for time and `because` for cause |
+| `Pass a file and/or a directory.` | `Pass a file, a directory, or both.` | Removes `and/or` ambiguity in requirements and instructions |
+| `The CLI must be fast and user-friendly.` | `The CLI must finish in under 500 ms and return exit code 2 on invalid input.` | Replaces untestable qualifiers with verifiable criteria |
 | `e.g.`, `i.e.`, `etc.` | `for example`, `that is`, or explicit items | Clearer for global readers and screen readers |
 | `utilize`, `facilitate`, `leverage` | `use`, `help`, `enable` | Direct verbs take less decoding |
 | `perform validation`, `make a determination`, `provide support for` | `validate`, `decide`, `support` | Replaces buried verb nominalizations |
@@ -39,6 +42,25 @@ Write user-facing errors and operational warnings in this order:
 Example:
 
 > Cannot write `report.json` because the file already exists. Pass `--force` to overwrite it or choose another `--output` path.
+
+## Pre-action hazard warning template
+
+Place warnings **before** the step that can overwrite files, mutate state, or cause data loss:
+
+1. **Consequence:** State what breaks or is lost.
+2. **Condition:** State when the hazard triggers.
+3. **Avoidance or recovery:** State how to prevent or undo it.
+
+Example:
+
+> **Warning:** Copying into an existing skill directory merges or overwrites local files without warning. Check whether `~/.agents/skills/engineering-judgement` exists and compare files before running `cp -R`.
+
+## Verifiable requirements and concept definitions
+
+- **One obligation per statement:** Split compound `"A and B"` obligations so each requirement can pass or fail independently.
+- **Testable pass/fail criteria:** Replace vague words (`fast`, `adequate`, `user-friendly`, `as needed`) with thresholds, units, or observable outcomes.
+- **Non-circular definitions:** Define an unfamiliar term by its category plus distinguishing feature (`A hash is a fixed-length value computed from a file's bytes to identify its exact contents`), never by reusing the word being defined.
+- **ISO 8601 dates and times:** Use `YYYY-MM-DD` for dates and explicit UTC or offset (`2026-12-12T05:15:00Z`) whenever timing matters.
 
 ## Inclusive technical terminology
 
