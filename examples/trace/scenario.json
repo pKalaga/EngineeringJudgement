@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "scenario": "filter-large-list",
+  "build": "baseline",
+  "start_marker": "interaction:filter:start",
+  "end_marker": "interaction:filter:end",
+  "main_thread_tid": 1,
+  "long_task_ms": 50,
+  "units": "ms"
+}

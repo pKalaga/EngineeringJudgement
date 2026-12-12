@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "name": "filtered-list-bulk-archive",
+  "initial_state": "loading",
+  "states": [
+    { "id": "loading", "category": "loading", "actor": "system", "outcome": "Skeleton rows displayed while items load." },
+    { "id": "empty", "category": "empty", "actor": "system", "outcome": "Empty state shown when filter matches zero items." },
+    { "id": "ready", "category": "ready", "actor": "user", "outcome": "Selectable rows shown with archive action." },
+    { "id": "confirming", "category": "confirm", "actor": "user", "outcome": "Preview shows item count and reversibility before mutation." },
+    { "id": "archiving", "category": "in_progress", "actor": "system", "outcome": "Archive request in flight with cancel option." },
+    { "id": "cancelled", "category": "cancelled", "actor": "user", "outcome": "Pending archive cancelled; remaining unarchived items stay selected." },
+    { "id": "partial_success", "category": "partial", "actor": "system", "outcome": "Succeeded items removed; failed item IDs and retry action displayed." },
+    { "id": "permission_denied", "category": "permission_denied", "actor": "system", "failure": true, "outcome": "Server 403 reported clearly; selection preserved without mutating state." },
+    { "id": "action_failed", "category": "action_failed", "actor": "system", "failure": true, "outcome": "Transport or server error shown with safe retry guidance." },
+    { "id": "archived", "category": "complete", "actor": "system", "outcome": "All selected items archived and list refreshed." }
+  ],
+  "transitions": [
+    { "id": "t01", "from": "loading", "to": "empty", "event": "load_empty" },
+    { "id": "t02", "from": "loading", "to": "ready", "event": "load_items" },
+    { "id": "t03", "from": "loading", "to": "action_failed", "event": "load_error" },
+    { "id": "t04", "from": "ready", "to": "confirming", "event": "request_archive" },
+    { "id": "t05", "from": "confirming", "to": "cancelled", "event": "cancel_confirm" },
+    { "id": "t06", "from": "confirming", "to": "archiving", "event": "confirm_archive", "mutation": true, "idempotency": "client_request_id_per_batch" },
+    { "id": "t07", "from": "archiving", "to": "cancelled", "event": "abort_in_flight" },
+    { "id": "t08", "from": "archiving", "to": "archived", "event": "all_succeeded" },
+    { "id": "t09", "from": "archiving", "to": "partial_success", "event": "some_failed" },
+    { "id": "t10", "from": "archiving", "to": "permission_denied", "event": "server_403" },
+    { "id": "t11", "from": "archiving", "to": "action_failed", "event": "server_or_network_error" },
+    { "id": "t12", "from": "cancelled", "to": "ready", "event": "return_to_list" },
+    { "id": "t13", "from": "partial_success", "to": "archiving", "event": "retry_failed_subset", "mutation": true, "idempotency": "client_request_id_per_batch" },
+    { "id": "t14", "from": "partial_success", "to": "ready", "event": "dismiss_summary" },
+    { "id": "t15", "from": "permission_denied", "to": "ready", "event": "dismiss_error" },
+    { "id": "t16", "from": "action_failed", "to": "loading", "event": "retry_load" },
+    { "id": "t17", "from": "archived", "to": "ready", "event": "continue_browsing" },
+    { "id": "t18", "from": "empty", "to": "loading", "event": "clear_filter" }
+  ],
+  "not_applicable": [
+    { "category": "post_success_navigation_failed", "reason": "Archive completes inline within the current list view without page navigation." }
+  ]
+}

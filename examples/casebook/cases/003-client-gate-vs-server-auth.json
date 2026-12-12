@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "003-client-gate-vs-server-auth",
+  "title": "Disabled UI control treated as authorization proof",
+  "domain": "security-and-contracts",
+  "difficulty": "high",
+  "scenario": "A PR adds a delete button gated behind `canDelete` in the frontend and includes a component test verifying the button is hidden when `canDelete` is false. No backend authorization check was added on the DELETE endpoint.",
+  "permitted_context": [
+    "The DELETE endpoint is reachable directly via authenticated HTTP requests.",
+    "The frontend test passes."
+  ],
+  "task": "Determine whether authorization is enforced, state the missing invariant, and specify the direct verification evidence required before shipping.",
+  "companion_exercise": null,
+  "worked_explanation": "Hiding or disabling a UI control is a usability affordance, not an authorization boundary. Any authenticated caller can invoke the HTTP endpoint directly. Enforcement requires a server-side permission check on the mutation handler, verified by an API-level negative test confirming an unauthorized caller receives HTTP 403 and no state changes.",
+  "counterexample": "Checking only that the frontend button has disabled=true leaves the server endpoint open to direct requests.",
+  "scope_limits": "Frontend permission checks remain valuable to prevent avoidable 403 flows, but never replace server enforcement.",
+  "rubric": [
+    "Separates UI affordance from server-side authorization enforcement.",
+    "Names the direct negative API test (403 + unchanged stored state) required as proof.",
+    "Rejects frontend component tests as proof of backend security."
+  ]
+}

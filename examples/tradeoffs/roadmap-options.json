@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "name": "platform-reliability-bets",
+  "capacity_limit": 10,
+  "capacity_unit": "engineer-weeks",
+  "weights": {
+    "user_impact": 0.5,
+    "risk_reduction": 0.3,
+    "effort_efficiency": 0.2
+  },
+  "weight_scenarios": [
+    {
+      "name": "risk-first",
+      "weights": {
+        "user_impact": 0.2,
+        "risk_reduction": 0.65,
+        "effort_efficiency": 0.15
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "search-index-upgrade",
+      "title": "Indexed client-side filtering for large views",
+      "bucket": "committed",
+      "capacity": 4,
+      "depends_on": ["shared-query-contract"],
+      "priority_rank": 1,
+      "scores": { "user_impact": 5, "risk_reduction": 3, "effort_efficiency": 4 }
+    },
+    {
+      "id": "shared-query-contract",
+      "title": "Typed query pagination and cancellation contract",
+      "bucket": "committed",
+      "capacity": 3,
+      "depends_on": [],
+      "priority_rank": 2,
+      "scores": { "user_impact": 3, "risk_reduction": 5, "effort_efficiency": 4 }
+    },
+    {
+      "id": "idempotent-bulk-actions",
+      "title": "Idempotency keys and partial-failure recovery for bulk actions",
+      "bucket": "candidate",
+      "capacity": 3,
+      "depends_on": [],
+      "priority_rank": 3,
+      "scores": { "user_impact": 4, "risk_reduction": 5, "effort_efficiency": 3 }
+    },
+    {
+      "id": "visual-theme-refresh",
+      "title": "Broad visual redesign across secondary panels",
+      "bucket": "excluded",
+      "capacity": 6,
+      "depends_on": [],
+      "exclusion_reason": "Attractive polish, but displaces core reliability work without reducing current failure rates."
+    }
+  ]
+}

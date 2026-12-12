@@ -1,0 +1,7 @@
+{
+  "name": "@demo/core",
+  "version": "1.4.0",
+  "dependencies": {
+    "external-runtime": "^3.0.0"
+  }
+}

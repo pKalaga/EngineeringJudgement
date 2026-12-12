@@ -1,0 +1,13 @@
+{
+  "traceEvents": [
+    { "name": "thread_name", "ph": "M", "pid": 100, "tid": 1, "args": { "name": "CrRendererMain" } },
+    { "name": "interaction:filter:start", "cat": "blink.user_timing", "ph": "I", "ts": 1000000, "pid": 100, "tid": 1 },
+    { "name": "EventDispatch", "cat": "devtools.timeline", "ph": "B", "ts": 1005000, "pid": 100, "tid": 1 },
+    { "name": "FilterRowsSync", "cat": "app", "ph": "X", "ts": 1010000, "dur": 120000, "pid": 100, "tid": 1 },
+    { "name": "Layout", "cat": "devtools.timeline", "ph": "X", "ts": 1130000, "dur": 15000, "pid": 100, "tid": 1 },
+    { "name": "EventDispatch", "cat": "devtools.timeline", "ph": "E", "ts": 1145000, "pid": 100, "tid": 1 },
+    { "name": "ResourceFetch", "cat": "network", "ph": "X", "ts": 1020000, "dur": 60000, "pid": 100, "tid": 2 },
+    { "name": "Paint", "cat": "devtools.timeline", "ph": "X", "ts": 1160000, "dur": 10000, "pid": 100, "tid": 1 },
+    { "name": "interaction:filter:end", "cat": "blink.user_timing", "ph": "I", "ts": 1200000, "pid": 100, "tid": 1 }
+  ]
+}

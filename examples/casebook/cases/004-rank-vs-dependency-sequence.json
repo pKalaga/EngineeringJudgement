@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "004-rank-vs-dependency-sequence",
+  "title": "Separating priority rank from dependency-driven delivery order",
+  "domain": "architecture-and-tradeoffs",
+  "difficulty": "standard",
+  "scenario": "Feature A is the team's #1 priority (4 engineer-weeks) and depends on Contract B, which ranks #2 (3 engineer-weeks). A stakeholder proposes starting Feature A first and deferring Contract B to save capacity.",
+  "permitted_context": [
+    "Total team capacity is 10 engineer-weeks.",
+    "Feature A cannot ship safely without Contract B."
+  ],
+  "task": "Explain why priority rank and delivery sequence differ here, state what breaks if Contract B is deferred, and propose a dependency-respecting wave sequence.",
+  "companion_exercise": null,
+  "worked_explanation": "Priority rank expresses relative value, whereas delivery sequence respects enabling dependencies. Scheduling Feature A in Wave 1 while deferring its prerequisite Contract B creates either hidden throwaway scaffolding or an unshippable branch. Deliver Contract B in Wave 1 and Feature A in Wave 2 while preserving Feature A as priority #1.",
+  "counterexample": "Re-ranking Contract B above Feature A hides why Contract B is being built; keeping rank and sequence distinct preserves both strategic value and execution order.",
+  "scope_limits": "Applies when the dependency is genuinely enabling; verify whether a smaller slice of Feature A can ship without Contract B before locking sequence.",
+  "rubric": [
+    "Keeps priority rank distinct from delivery sequence.",
+    "Identifies the enabling dependency explicitly.",
+    "Uses Wave 1 (Contract B) -> Wave 2 (Feature A) ordering."
+  ]
+}

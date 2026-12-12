@@ -40,3 +40,8 @@ Use the reference and review the full answers with your teacher before
 deciding what to learn next. Protocol links are pinned to MCP 2026-07-28;
 check the current specification before implementing a server.
 
+For engineering-judgment exercises verified by real code execution rather than
+keyword matching—and spoiler-free `learner` vs `review` case exports—see
+[`examples/casebook/`](../examples/casebook/cases/001-stale-async-response.json)
+and [`tools/casebook.mjs`](../tools/casebook.mjs).
+

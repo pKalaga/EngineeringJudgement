@@ -29,6 +29,15 @@ Keep descriptive agent-prompt filenames; do not relabel every prompt as a skill.
 Update `catalog.json` and the README table together when adding or removing entries.
 Catalog schema version 2 uses entry objects rather than the former string list.
 
+## Deterministic tools
+
+Every CLI under `tools/` must follow [`docs/DETERMINISM.md`](docs/DETERMINISM.md):
+- Use Node.js 18+ built-in modules only (no third-party dependencies).
+- Never shell out to arbitrary commands embedded in input files.
+- Produce byte-identical sorted JSON for identical inputs and document exit codes (`0`, `1`, `2`, `3`).
+- Ship a format-faithful synthetic fixture under `examples/` and unit + subprocess tests under `tests/`.
+- Register the CLI in `README.md`, `skills/engineering-judgement/SKILL.md`, and `tests/routing-and-contracts.test.mjs`.
+
 ## Vendoring or refreshing upstream files
 
 1. Select a full commit SHA, not a moving branch or tag.
@@ -59,13 +68,14 @@ Use Python 3.10+ and Node.js 18+. No third-party validation packages are require
 ```sh
 python3 scripts/check_repository.py
 python3 -m unittest discover -s tests -v
-node --test tests/retrieval-check.test.cjs
+node --test tests/*.test.cjs tests/*.test.mjs examples/casebook/exercises/*.test.mjs
 ```
 
 The first command checks local links, catalog metadata, license coverage,
-locked upstream bytes, and selected sensitive-data patterns.
+locked upstream bytes, zero-dependency tool rules, and selected sensitive-data patterns.
 It does not fetch external URLs or prove that a skill succeeds in every host.
-The tests exercise the checker, downloader, and learning feedback behavior.
+The tests exercise the checker, downloader, learning feedback, all deterministic
+CLIs, the runnable regression lab, and the casebook companion exercises.
 GitHub Actions runs the same commands.
 
 ## Reporting issues

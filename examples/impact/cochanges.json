@@ -1,0 +1,9 @@
+{
+  "hints": [
+    {
+      "source": "@demo/core",
+      "target": "@demo/app-shell",
+      "reason": "Frequently updated together when feature flags change"
+    }
+  ]
+}

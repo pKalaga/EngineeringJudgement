@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "001-stale-async-response",
+  "title": "Stale async response overwrites newer filter state",
+  "domain": "async-correctness",
+  "difficulty": "standard",
+  "scenario": "A user types 'ab' then immediately types 'abc'. Request 2 completes in 90ms with 1 matching item; Request 1 completes in 440ms with 18 items and replaces the displayed list.",
+  "permitted_context": [
+    "Both requests return HTTP 200.",
+    "The UI triggers one fetch per keystroke without cancelling or versioning prior results."
+  ],
+  "task": "State the violated invariant, identify the smallest causal fix, and design a deterministic regression test without using setTimeout sleeps.",
+  "companion_exercise": "exercises/001-stale-async-response.test.mjs",
+  "worked_explanation": "The invariant is latest-result-wins: an older request must never commit state after a newer request has been issued. Either track a monotonic request token (committing only when token === latest) or abort superseded requests and ignore aborted completions. Test with controlled deferred promises resolving request 2 before request 1.",
+  "counterexample": "Adding debounce alone reduces how often the race triggers but does not prevent two still-overlapping requests from completing out of order.",
+  "scope_limits": "Applies to read/query state replacement; mutating writes require server-side versioning or idempotency rather than client-side discard alone.",
+  "rubric": [
+    "Names the latest-result-wins invariant explicitly.",
+    "Distinguishes reducing frequency (debounce) from enforcing the invariant (sequence guard or cancellation).",
+    "Uses deterministic promise resolution order rather than fixed sleeps."
+  ]
+}

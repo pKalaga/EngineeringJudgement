@@ -1,0 +1,7 @@
+{
+  "name": "@demo/legacy-b",
+  "version": "0.5.0",
+  "dependencies": {
+    "@demo/legacy-a": "^0.5.0"
+  }
+}

@@ -177,6 +177,12 @@ class RepositoryTests(unittest.TestCase):
         subprocess.run(["git", "add", "-f", "handoffs/local.md"], cwd=self.root, check=True)
         self.assert_finding("Private or generated material")
 
+    def test_deterministic_tools_require_readme_links_and_builtin_imports_only(self):
+        self.write("tools/demo.mjs", 'import chalk from "chalk";\nimport { exec } from "node:child_process";\n')
+        self.assert_finding("README is missing tool link: tools/demo.mjs")
+        self.assert_finding("External dependency not allowed in tools/demo.mjs: chalk")
+        self.assert_finding("Shell execution import not allowed in deterministic tool tools/demo.mjs")
+
 
 if __name__ == "__main__":
     unittest.main()

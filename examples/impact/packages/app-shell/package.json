@@ -1,0 +1,7 @@
+{
+  "name": "@demo/app-shell",
+  "version": "1.0.0",
+  "dependencies": {
+    "@demo/list-view": "workspace:*"
+  }
+}

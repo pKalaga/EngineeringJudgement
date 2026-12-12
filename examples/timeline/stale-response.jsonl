@@ -1,0 +1,9 @@
+{"ts":"2026-01-10T10:00:00.100Z","clock":"client","source":"search-ui","event":"search_started","stream":"search","request_id":"req-1","seq":1,"phase":"start","detail":"query=ab"}
+{"ts":"2026-01-10T10:00:00.150Z","clock":"server","source":"search-api","event":"query_received","stream":"search","request_id":"req-1","seq":1,"phase":"start","detail":"query=ab"}
+{"ts":"2026-01-10T10:00:00.220Z","clock":"client","source":"search-ui","event":"search_started","stream":"search","request_id":"req-2","seq":2,"phase":"start","detail":"query=abc"}
+{"ts":"2026-01-10T10:00:00.260Z","clock":"server","source":"search-api","event":"query_received","stream":"search","request_id":"req-2","seq":2,"phase":"start","detail":"query=abc"}
+{"ts":"2026-01-10T10:00:00.290Z","clock":"server","source":"search-api","event":"query_responded","stream":"search","request_id":"req-2","seq":2,"phase":"response","detail":"status=200"}
+{"ts":"2026-01-10T10:00:00.310Z","clock":"client","source":"search-ui","event":"response_applied","stream":"search","request_id":"req-2","seq":2,"phase":"applied","detail":"items=1"}
+{"ts":"2026-01-10T10:00:00.510Z","clock":"server","source":"search-api","event":"query_responded","stream":"search","request_id":"req-1","seq":1,"phase":"response","detail":"status=200"}
+{"ts":"2026-01-10T10:00:00.540Z","clock":"client","source":"search-ui","event":"response_applied","stream":"search","request_id":"req-1","seq":1,"phase":"applied","detail":"items=18"}
+{"ts":"2026-01-10T10:00:00.050Z","clock":"client","source":"search-ui","event":"subscription_opened","resource_id":"live-filter","phase":"subscribe"}

@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "name": "faster-search-higher-errors",
+  "mode": "controlled",
+  "assignment_unit": "session",
+  "variants": {
+    "control": { "population": "active-web-sessions", "units": 5000 },
+    "treatment": { "population": "active-web-sessions", "units": 5000 }
+  },
+  "metrics": [
+    {
+      "id": "p50_filter_latency_ms",
+      "role": "primary",
+      "kind": "mean",
+      "unit": "ms",
+      "direction": "lower_is_better",
+      "control": { "value": 180, "n": 5000 },
+      "treatment": { "value": 95, "n": 5000 },
+      "min_practical_delta": 20,
+      "uncertainty": null
+    },
+    {
+      "id": "query_error_rate",
+      "role": "guardrail",
+      "kind": "rate",
+      "unit": "ratio",
+      "direction": "lower_is_better",
+      "control": { "numerator": 50, "denominator": 5000 },
+      "treatment": { "numerator": 135, "denominator": 5000 },
+      "max_regression_delta": 0.005,
+      "uncertainty": null
+    }
+  ]
+}

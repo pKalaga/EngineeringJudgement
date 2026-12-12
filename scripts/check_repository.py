@@ -179,6 +179,19 @@ def check_repository(root):
             entry = next((e for e in entries if isinstance(e, dict) and e.get("id") == parts[1]), {})
             if entry.get("source") is not None and relative not in locked:
                 errors.append(f"Unrecorded vendored file: {relative}")
+        if parts[0] == "tools" and len(parts) == 2 and path.suffix == ".mjs":
+            if f"]({relative})" not in readme:
+                errors.append(f"README is missing tool link: {relative}")
+        if parts[0] == "tools" and path.suffix == ".mjs":
+            try:
+                tool_text = path.read_text(encoding="utf-8")
+            except UnicodeDecodeError:
+                tool_text = ""
+            for imp in re.findall(r'^\s*import\s+[\s\S]*?from\s+["\']([^"\']+)["\']', tool_text, re.M):
+                if not imp.startswith(("node:", "./", "../")):
+                    errors.append(f"External dependency not allowed in {relative}: {imp}")
+                if imp == "node:child_process":
+                    errors.append(f"Shell execution import not allowed in deterministic tool {relative}")
         if (
             path.name == ".DS_Store" or path.name == ".env"
             or (path.name.startswith(".env.") and path.name != ".env.example")

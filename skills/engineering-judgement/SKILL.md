@@ -13,9 +13,11 @@ smallest sound change, and verify the exact claim before declaring success.
 This skill is an original synthesis. The MIT-licensed source artifacts that
 informed it are retained as sibling entries in the curated `skills/` catalog.
 Other research sources are linked, not bundled. See
-[`SOURCES.md`](../../SOURCES.md) for provenance and license boundaries. Treat
-the retained files as selectable workflows, not as instructions to run every
-workflow. Follow the host's instruction hierarchy and available tools.
+[`SOURCES.md`](../../SOURCES.md) for provenance and license boundaries, and
+[`docs/UPSTREAM_CAVEATS.md`](../../docs/UPSTREAM_CAVEATS.md) for rules in
+vendored prompts that should be applied conditionally rather than dogmatically.
+Treat the retained files as selectable workflows, not as instructions to run
+every workflow. Follow the host's instruction hierarchy and available tools.
 
 ## Non-Negotiable Rules
 
@@ -179,7 +181,27 @@ Use these only when triggered:
 | Major or merge-bound work | Independent read-only review over an exact range |
 
 A specialist does not replace the baseline. Deduplicate overlapping findings
-by the violated invariant and supporting evidence.
+by the violated invariant and supporting evidence. For test design and mock
+boundaries, prefer [`../test-driven-development/writing-good-tests.md`](../test-driven-development/writing-good-tests.md)
+over rigid process rituals.
+
+### Deterministic Tools
+
+Keep repeatable calculation in deterministic local scripts and reserve agent
+reasoning for interpretation and decisions. When this repository's `tools/`
+directory is available, run the relevant zero-dependency CLI instead of doing
+accounting by hand (see [`../../docs/DETERMINISM.md`](../../docs/DETERMINISM.md)):
+
+| Trigger | Deterministic CLI | What it computes |
+|---|---|---|
+| Regression-test strength or fault-variant review | `node tools/regression.mjs` | Baseline health, `killed` / `survived` / `infra_error` / `not_executed` tallies, and detection rates |
+| Multi-event failure or async race investigation | `node tools/timeline.mjs` | Per-clock ordering, multi-clock uncertainty, reversed-response/lifecycle anomalies, and hypothesis prediction checks |
+| Shared-package or dependency change | `node tools/impact.mjs` | Reverse reachability, exact impact paths, Tarjan SCC cycle-grouped migration waves, and semver compatibility |
+| Chromium interaction or execution trace review | `node tools/trace.mjs` | Merged main-thread busy intervals, exclusive self-time, long-task blocking, network overlap, and comparable deltas |
+| Feature or UX state-machine specification | `node tools/spec-states.mjs` | Dangling/unreachable states, unhandled failure exits, required/excluded conflicts, and Mermaid state diagrams |
+| Option portfolio or capacity-constrained sequencing | `node tools/tradeoffs.mjs` | Capacity totals, dependency cycles, priority-rank vs delivery sequence, and explicit weight sensitivity |
+| Experiment metrics and guardrail evaluation | `node tools/experiment.mjs` | Denominator validation, rates, deltas, guardrail breaches, and controlled vs observational framing |
+| Reusable engineering practice or onboarding cases | `node tools/casebook.mjs` | Indexed cases and spoiler-free `learner` vs `review` exports |
 
 ### 7. Verify Before Completion
 
@@ -208,7 +230,9 @@ does not prove absence of vulnerabilities. Coverage is a map, not correctness.
 
 ## Judgment Output Contract
 
-For substantial work, produce:
+For substantial or high-risk work, produce the structured decision brief below.
+Do not impose a formal `SHIP | REVISE | HOLD` ceremony on routine low-risk
+edits where normal tests and diff inspection are sufficient.
 
 ```markdown
 ## Engineering Judgment

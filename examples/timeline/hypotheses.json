@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "attempt_limit": 3,
+  "attempts_used": 1,
+  "hypotheses": [
+    {
+      "id": "stale-response-overwrite",
+      "summary": "Slower earlier search response overwrites newer applied state on the client.",
+      "predictions": [
+        {
+          "id": "p-reversed-client",
+          "type": "anomaly_present",
+          "anomaly": "reversed_async_response",
+          "clock": "client"
+        },
+        {
+          "id": "p-seq2-before-seq1",
+          "type": "order_before",
+          "first": { "event": "response_applied", "seq": 2, "clock": "client" },
+          "second": { "event": "response_applied", "seq": 1, "clock": "client" }
+        },
+        {
+          "id": "p-cancel-token-absent",
+          "type": "event_present",
+          "event": "stale_response_dropped",
+          "clock": "client"
+        }
+      ]
+    },
+    {
+      "id": "backend-500-failure",
+      "summary": "Search API returned a 500 error for the second query.",
+      "predictions": [
+        {
+          "id": "p-server-500",
+          "type": "event_present",
+          "event": "http_500",
+          "clock": "server",
+          "expected_in_log": true
+        }
+      ]
+    },
+    {
+      "id": "cross-clock-skew-claim",
+      "summary": "Attempts to compare client start with server response directly.",
+      "predictions": [
+        {
+          "id": "p-cross-clock",
+          "type": "order_before",
+          "first": { "event": "search_started", "seq": 2, "clock": "client" },
+          "second": { "event": "query_responded", "seq": 2, "clock": "server" }
+        }
+      ]
+    }
+  ]
+}

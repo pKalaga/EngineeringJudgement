@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "002-mock-heavy-regression-test",
+  "title": "Mock assertion passes while production contract breaks",
+  "domain": "test-design",
+  "difficulty": "standard",
+  "scenario": "A retry helper was changed to stop after 1 attempt instead of 3, yet its unit test stayed green because the test mocked the retry wrapper itself and asserted only that the mock was called.",
+  "permitted_context": [
+    "The real retry function accepts an async operation callback and retries transient failures up to maxAttempts."
+  ],
+  "task": "Explain why the existing test failed to catch the break, rewrite the test around observable behavior using hand-derived expectations, and verify it fails when retries are broken.",
+  "companion_exercise": "exercises/002-mock-heavy-regression-test.test.mjs",
+  "worked_explanation": "Asserting on a mock of the unit under test proves only that the mock was wired. Exercise the real retry function with a deterministic fake operation that fails twice and succeeds on attempt 3, asserting both the returned value and exact attempt count (3), plus a negative test confirming it throws after maxAttempts.",
+  "counterexample": "Computing the expected attempt count by calling a helper from the production module creates a mirror assertion that stays green even when the constant changes erroneously.",
+  "scope_limits": "External network or clock boundaries may still use narrow fakes, provided the retry loop itself runs unmocked.",
+  "rubric": [
+    "Identifies that the mock replaced the behavior under test.",
+    "Derives literal expectations independently of production helpers.",
+    "Covers both recovery within the retry budget and failure once the budget is exhausted."
+  ]
+}
