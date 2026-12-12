@@ -128,6 +128,7 @@ repository.
 | [Before you build](skills/before-you-build/SKILL.md) | Skill | Testing demand and adoption assumptions before implementation |
 | [Teach](skills/teach/SKILL.md) | Skill | Building a mission-driven learning workspace |
 | [Action-oriented writing](skills/action-oriented-writing/SKILL.md) | Skill, original | Writing clear, scannable, evidence-grounded prose |
+| [Human-oriented technical writing](skills/human-oriented-technical-writing/SKILL.md) | Skill, original | Filtering dense walls of technical text into structured engineering docs, PRs, RFCs, and review comments |
 
 The [catalog manifest](catalog.json) records entry paths, formats, summaries,
 and source IDs. [Sources and license boundaries](SOURCES.md) documents pinned

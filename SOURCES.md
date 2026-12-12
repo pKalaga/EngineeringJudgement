@@ -29,6 +29,8 @@ Project-authored files under the root [MIT License](LICENSE) include:
   general practices rather than concatenating upstream prompts.
 - `skills/action-oriented-writing/` — Original technical and human-facing
   writing skill, quick reference, and fictional examples.
+- `skills/human-oriented-technical-writing/` — Original filter-and-transform
+  workflow and examples for dense technical documents, PRs, RFCs, and reviews.
 - `tools/`, `examples/`, `docs/`, `scripts/`, `tests/`, and `learning-box/` —
   Zero-dependency deterministic CLIs, synthetic fixtures, runnable labs,
   documentation, and repository validation checks.

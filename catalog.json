@@ -100,6 +100,13 @@
       "path": "skills/action-oriented-writing/SKILL.md",
       "summary": "Clear, evidence-grounded human communication",
       "source": null
+    },
+    {
+      "id": "human-oriented-technical-writing",
+      "kind": "skill",
+      "path": "skills/human-oriented-technical-writing/SKILL.md",
+      "summary": "Filter and transform dense technical text into clear engineering docs",
+      "source": null
     }
   ]
 }
