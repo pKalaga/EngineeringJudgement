@@ -6,6 +6,7 @@ __pycache__/
 .env.*
 !.env.example
 node_modules/
+bin/
 
 # Local agent state and private working material do not belong in releases.
 .agents/

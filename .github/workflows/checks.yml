@@ -19,7 +19,13 @@ jobs:
           persist-credentials: false
       - name: Validate public bundle
         run: python3 scripts/check_repository.py
-      - name: Test maintenance tooling
+      - name: Test Python tools, parity, and maintenance scripts
         run: python3 -m unittest discover -s tests -v
-      - name: Test deterministic tools, examples, and learning feedback
-        run: node --test tests/*.test.cjs tests/*.test.mjs examples/casebook/exercises/*.test.mjs
+      - name: Test Python casebook companion exercises
+        run: python3 -m unittest discover -s examples/casebook/exercises -v
+      - name: Test Go tools
+        env:
+          CGO_ENABLED: "0"
+        run: go test ./tools/go/... && go build ./tools/go/cmd/...
+      - name: Test browser learning feedback
+        run: node --test tests/retrieval-check.test.cjs

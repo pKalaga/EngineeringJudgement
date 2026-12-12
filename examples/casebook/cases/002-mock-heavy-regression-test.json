@@ -9,7 +9,7 @@
     "The real retry function accepts an async operation callback and retries transient failures up to maxAttempts."
   ],
   "task": "Explain why the existing test failed to catch the break, rewrite the test around observable behavior using hand-derived expectations, and verify it fails when retries are broken.",
-  "companion_exercise": "exercises/002-mock-heavy-regression-test.test.mjs",
+  "companion_exercise": "exercises/test_002_mock_heavy_regression_test.py",
   "worked_explanation": "Asserting on a mock of the unit under test proves only that the mock was wired. Exercise the real retry function with a deterministic fake operation that fails twice and succeeds on attempt 3, asserting both the returned value and exact attempt count (3), plus a negative test confirming it throws after maxAttempts.",
   "counterexample": "Computing the expected attempt count by calling a helper from the production module creates a mirror assertion that stays green even when the constant changes erroneously.",
   "scope_limits": "External network or clock boundaries may still use narrow fakes, provided the retry loop itself runs unmocked.",

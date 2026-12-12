@@ -10,7 +10,7 @@
     "The UI triggers one fetch per keystroke without cancelling or versioning prior results."
   ],
   "task": "State the violated invariant, identify the smallest causal fix, and design a deterministic regression test without using setTimeout sleeps.",
-  "companion_exercise": "exercises/001-stale-async-response.test.mjs",
+  "companion_exercise": "exercises/test_001_stale_async_response.py",
   "worked_explanation": "The invariant is latest-result-wins: an older request must never commit state after a newer request has been issued. Either track a monotonic request token (committing only when token === latest) or abort superseded requests and ignore aborted completions. Test with controlled deferred promises resolving request 2 before request 1.",
   "counterexample": "Adding debounce alone reduces how often the race triggers but does not prevent two still-overlapping requests from completing out of order.",
   "scope_limits": "Applies to read/query state replacement; mutating writes require server-side versioning or idempotency rather than client-side discard alone.",

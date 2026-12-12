@@ -37,13 +37,13 @@ information.
 ## 3. Cut minimizers, dummy subjects, Latin abbreviations, and vague links
 
 Task: Rewrite a developer how-to step.
-Context: Developers must run `node tools/trace.mjs analyze trace.json` after exporting a Chromium trace. Reference docs live at `https://example.com/determinism`.
+Context: Developers must run `python3 tools/python/trace.py analyze trace.json` after exporting a Chromium trace. Reference docs live at `https://example.com/determinism`.
 
 Draft:
-> There is a simple CLI you can utilize to easily analyze traces (e.g. Chromium exports, etc.). Just click [here](https://example.com/determinism) for details, then simply run `node tools/trace.mjs analyze trace.json`.
+> There is a simple CLI you can utilize to easily analyze traces (e.g. Chromium exports, etc.). Just click [here](https://example.com/determinism) for details, then simply run `python3 tools/python/trace.py analyze trace.json`.
 
 Expected output:
-> Run `node tools/trace.mjs analyze trace.json` to inspect a Chromium trace export. See the [determinism contract](https://example.com/determinism) for supported formats and exit codes.
+> Run `python3 tools/python/trace.py analyze trace.json` to inspect a Chromium trace export. See the [determinism contract](https://example.com/determinism) for supported formats and exit codes.
 
 Judgment: Remove `There is`, `utilize`, `easily`, `Just`, `simply`, `e.g.`,
 `etc.`, and `[here]`. Lead with the action in second-person imperative and name

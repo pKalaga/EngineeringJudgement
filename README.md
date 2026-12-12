@@ -19,19 +19,29 @@ It ships three standalone layers that require no package installation:
 
 - **Skills and prompts (`skills/`):** Original baseline and writing skills plus
   pinned MIT-licensed upstream snapshots.
-- **Deterministic CLIs (`tools/`):** Nine offline Node.js `.mjs` tools for
-  regression strength, failure timelines, dependency impact, interaction traces,
-  state specifications, portfolio tradeoffs, experiment guardrails, casebook
-  exports, and advisory prose linting.
+- **Deterministic CLIs (`tools/`):** Nine offline tools implemented in both
+  zero-dependency **Python 3** (`tools/python/`) and **Go** (`tools/go/cmd/`)
+  with byte-identical JSON output for regression strength, failure timelines,
+  dependency impact, interaction traces, state specifications, portfolio
+  tradeoffs, experiment guardrails, casebook exports, and advisory prose
+  linting.
 - **Runnable examples (`examples/`, `learning-box/`):** Format-faithful
   fixtures, a runnable fault-variant lab, and behavior-checked exercises.
 
 ## Quick start
 
-Run one deterministic check right away (requires Node.js 18+):
+Run one deterministic check right away using either Python 3.10+ or Go 1.22+:
 
 ```sh
-node tools/impact.mjs affected \
+# Python (zero build)
+python3 tools/python/impact.py affected \
+  --manifests-dir examples/impact/packages \
+  --changed @demo/core \
+  --new-version @demo/core=2.0.0 \
+  --format markdown
+
+# Go (exact same flags and byte-identical JSON output)
+go run ./tools/go/cmd/impact affected \
   --manifests-dir examples/impact/packages \
   --changed @demo/core \
   --new-version @demo/core=2.0.0 \
@@ -77,23 +87,28 @@ do not install those integrations.
 
 ## Deterministic tools
 
-Every CLI runs offline on Node.js 18+ with zero external dependencies, writes
-canonical sorted JSON (`--format json`) or Markdown (`--format markdown`) to
-`stdout`, and refuses to overwrite `--output` without `--force`. See the
-[determinism contract](docs/DETERMINISM.md) for exit codes and guarantees, and
-the [adaptation guide](docs/ADAPTING.md) for connecting another repository.
+Every tool ships in both **Python 3.10+** (`tools/python/`) and **Go 1.22+**
+(`tools/go/cmd/`). Both versions run offline with zero external dependencies,
+produce byte-identical canonical sorted JSON (`--format json`) or Markdown
+(`--format markdown`) to `stdout`, and refuse to overwrite `--output` without
+`--force`. To compile all nine Go binaries locally, run
+`CGO_ENABLED=0 go build -o bin/ ./tools/go/cmd/...`.
 
-| Tool | What it computes deterministically | Synthetic example |
-|---|---|---|
-| [`tools/regression.mjs`](tools/regression.mjs) | Baseline health, `killed` / `survived` / `infra_error` / `not_executed` tallies, and detection rates | [Regression matrix](examples/regression/matrix.json) (run lab with `node examples/regression/run-matrix.mjs`) |
-| [`tools/timeline.mjs`](tools/timeline.mjs) | Per-clock ordering, multi-clock uncertainty, reversed-response and unclosed-lifecycle anomalies, and hypothesis checks | [Stale-response log](examples/timeline/stale-response.jsonl) |
-| [`tools/impact.mjs`](tools/impact.mjs) | Reverse reachability, exact impact paths, Tarjan SCC cycle-grouped migration waves, semver compatibility, and separate co-change hints | [Sample workspace](examples/impact/packages/core/package.json) |
-| [`tools/trace.mjs`](tools/trace.mjs) | Merged Chromium main-thread busy intervals without nested double-counting, self-time attribution, long-task blocking, network overlap, and deltas | [Filter-list trace](examples/trace/filter-list-before.json) |
-| [`tools/spec-states.mjs`](tools/spec-states.mjs) | Dangling or unreachable states, unhandled failure exits, required/excluded conflicts, lifecycle coverage, and Mermaid state diagrams | [Bulk-archive spec](examples/spec-states/filtered-list-bulk-archive.json) |
-| [`tools/tradeoffs.mjs`](tools/tradeoffs.mjs) | Capacity totals, dependency cycles, priority-rank versus delivery sequence, and user-supplied weight sensitivity | [Roadmap options](examples/tradeoffs/roadmap-options.json) |
-| [`tools/experiment.mjs`](tools/experiment.mjs) | Denominator validation, rates, deltas, guardrail breaches, and controlled versus observational framing | [Search experiment](examples/experiment/faster-search-higher-errors.json) |
-| [`tools/casebook.mjs`](tools/casebook.mjs) | Casebook validation, indexing, and spoiler-free `learner` versus `review` exports | [Stale-response case](examples/casebook/cases/001-stale-async-response.json) |
-| [`tools/prose-lint.mjs`](tools/prose-lint.mjs) | Advisory Markdown surface checks (minimizers, vague links, Latin abbreviations, dummy subjects, stacked hedges, legacy terms, glossaries) | [Sample draft](examples/prose-lint/draft-with-friction.md) |
+See the [determinism contract](docs/DETERMINISM.md) for exit codes and
+guarantees, and the [adaptation guide](docs/ADAPTING.md) for connecting another
+repository.
+
+| Python CLI | Go CLI | What it computes deterministically | Synthetic example |
+|---|---|---|---|
+| [`tools/python/regression.py`](tools/python/regression.py) | [`tools/go/cmd/regression`](tools/go/cmd/regression/main.go) | Baseline health, `killed` / `survived` / `infra_error` / `not_executed` tallies, and detection rates | [Regression matrix](examples/regression/matrix.json) (run lab with `python3 examples/regression/run_matrix.py`) |
+| [`tools/python/timeline.py`](tools/python/timeline.py) | [`tools/go/cmd/timeline`](tools/go/cmd/timeline/main.go) | Per-clock ordering, multi-clock uncertainty, reversed-response and unclosed-lifecycle anomalies, and hypothesis checks | [Stale-response log](examples/timeline/stale-response.jsonl) |
+| [`tools/python/impact.py`](tools/python/impact.py) | [`tools/go/cmd/impact`](tools/go/cmd/impact/main.go) | Reverse reachability, exact impact paths, Tarjan SCC cycle-grouped migration waves, semver compatibility, and separate co-change hints | [Sample workspace](examples/impact/packages/core/package.json) |
+| [`tools/python/trace.py`](tools/python/trace.py) | [`tools/go/cmd/trace`](tools/go/cmd/trace/main.go) | Merged Chromium main-thread busy intervals without nested double-counting, self-time attribution, long-task blocking, network overlap, and deltas | [Filter-list trace](examples/trace/filter-list-before.json) |
+| [`tools/python/spec_states.py`](tools/python/spec_states.py) | [`tools/go/cmd/spec-states`](tools/go/cmd/spec-states/main.go) | Dangling or unreachable states, unhandled failure exits, required/excluded conflicts, lifecycle coverage, and Mermaid state diagrams | [Bulk-archive spec](examples/spec-states/filtered-list-bulk-archive.json) |
+| [`tools/python/tradeoffs.py`](tools/python/tradeoffs.py) | [`tools/go/cmd/tradeoffs`](tools/go/cmd/tradeoffs/main.go) | Capacity totals, dependency cycles, priority-rank versus delivery sequence, and user-supplied weight sensitivity | [Roadmap options](examples/tradeoffs/roadmap-options.json) |
+| [`tools/python/experiment.py`](tools/python/experiment.py) | [`tools/go/cmd/experiment`](tools/go/cmd/experiment/main.go) | Denominator validation, rates, deltas, guardrail breaches, and controlled versus observational framing | [Search experiment](examples/experiment/faster-search-higher-errors.json) |
+| [`tools/python/casebook.py`](tools/python/casebook.py) | [`tools/go/cmd/casebook`](tools/go/cmd/casebook/main.go) | Casebook validation, indexing, and spoiler-free `learner` versus `review` exports | [Stale-response case](examples/casebook/cases/001-stale-async-response.json) |
+| [`tools/python/prose_lint.py`](tools/python/prose_lint.py) | [`tools/go/cmd/prose-lint`](tools/go/cmd/prose-lint/main.go) | Advisory Markdown surface checks (minimizers, vague links, Latin abbreviations, `and/or`, dummy subjects, stacked hedges, legacy terms, glossaries) | [Sample draft](examples/prose-lint/draft-with-friction.md) |
 
 ## Skill catalog
 
@@ -144,9 +159,10 @@ independent reviewer.
 ## Practice and learning
 
 - **Behavior-checked casebooks (`examples/casebook/`):** Run
-  `node tools/casebook.mjs export examples/casebook/cases --mode learner` for
-  spoiler-free prompts and `node --test examples/casebook/exercises/*.test.mjs`
-  to check runnable companion exercises.
+  `python3 tools/python/casebook.py export examples/casebook/cases --mode learner`
+  (or `go run ./tools/go/cmd/casebook export examples/casebook/cases --mode learner`)
+  for spoiler-free prompts, and `python3 -m unittest discover -s examples/casebook/exercises -v`
+  to run the companion exercises.
 - **Browser learning workspace (`learning-box/`):** Open the
   [MCP boundary lesson](learning-box/mcp-servers/lessons/0001-map-the-mcp-boundary.html)
   directly in a browser (no build, server, or remote script). Its keyword check
@@ -155,12 +171,15 @@ independent reviewer.
 
 ## Validate and contribute
 
-Install Python 3.10+ and Node.js 18+, then run the offline validation suite:
+Install Python 3.10+ and Go 1.22+ (plus Node.js 18+ only for the browser quiz
+test), then run the offline validation suite:
 
 ```sh
 python3 scripts/check_repository.py
 python3 -m unittest discover -s tests -v
-node --test tests/*.test.cjs tests/*.test.mjs examples/casebook/exercises/*.test.mjs
+python3 -m unittest discover -s examples/casebook/exercises -v
+CGO_ENABLED=0 go test ./tools/go/...
+node --test tests/retrieval-check.test.cjs
 ```
 
 These checks verify the catalog, local links, vendored SHA-256 hashes, MIT

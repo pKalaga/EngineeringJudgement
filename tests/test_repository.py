@@ -178,10 +178,17 @@ class RepositoryTests(unittest.TestCase):
         self.assert_finding("Private or generated material")
 
     def test_deterministic_tools_require_readme_links_and_builtin_imports_only(self):
-        self.write("tools/demo.mjs", 'import chalk from "chalk";\nimport { exec } from "node:child_process";\n')
-        self.assert_finding("README is missing tool link: tools/demo.mjs")
-        self.assert_finding("External dependency not allowed in tools/demo.mjs: chalk")
-        self.assert_finding("Shell execution import not allowed in deterministic tool tools/demo.mjs")
+        self.write("tools/legacy.mjs", "console.log('old');\n")
+        self.write("tools/python/demo.py", "import requests\nimport subprocess\n")
+        self.write("tools/go/cmd/demo/main.go", 'package main\nimport "os/exec"\nfunc main() {}\n')
+        self.write("go.mod", "module example.com/test\n\ngo 1.22\n\nrequire example.com/dep v1.0.0\n")
+        self.assert_finding("Deprecated .mjs file in public bundle: tools/legacy.mjs")
+        self.assert_finding("README is missing Python tool link: tools/python/demo.py")
+        self.assert_finding("External dependency not allowed in tools/python/demo.py: requests")
+        self.assert_finding("Shell execution import not allowed in deterministic tool tools/python/demo.py")
+        self.assert_finding("README is missing Go tool link: tools/go/cmd/demo/main.go")
+        self.assert_finding("Shell execution import not allowed in deterministic tool tools/go/cmd/demo/main.go")
+        self.assert_finding("External Go dependencies are not allowed in go.mod")
 
 
 if __name__ == "__main__":

@@ -122,7 +122,7 @@ quotations, and link targets byte-for-byte. Mark redactions explicitly
 2. Confirm every destructive or irreversible warning appears *before* its step, with consequence and avoidance/recovery.
 3. Scan headings, first sentences, lists, links, and requirements: front-loaded, parallel, descriptive, singular, testable, and free of repetition.
 4. Check friction signals, non-circular definitions, modals, and source fidelity (no added claims, dropped conditions, altered certainty, or modified exact data).
-5. **Verify procedures and lint prose:** Run documented commands and examples against the real code to confirm actual output matches documented output, update docs in the same change as behavior changes, and run `node tools/prose-lint.mjs <file>` when available as an advisory surface check (passing lint does not certify truth, structure, or voice).
+5. **Verify procedures and lint prose:** Run documented commands and examples against the real code to confirm actual output matches documented output, update docs in the same change as behavior changes, and run `python3 tools/python/prose_lint.py <file>` (or `go run ./tools/go/cmd/prose-lint <file>`) when available as an advisory surface check (passing lint does not certify truth, structure, or voice).
 
 See [examples.md](./examples.md) for labeled fictional before/after cases and
 [references/style-quick-reference.md](./references/style-quick-reference.md)

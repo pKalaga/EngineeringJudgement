@@ -20,7 +20,8 @@ rewording them to bypass license terms.
 
 - **Keep prose clear and evidence-grounded:** Follow
   [Action-oriented writing](skills/action-oriented-writing/SKILL.md) and run
-  `node tools/prose-lint.mjs` on modified Markdown files as an advisory check.
+  `python3 tools/python/prose_lint.py` (or `go run ./tools/go/cmd/prose-lint`)
+  on modified Markdown files as an advisory check.
 - **Leave vendored files untouched:** Never edit or reformat files listed in
   [vendor-lock.json](vendor-lock.json). Propose fixes upstream or add separate
   project-authored notes in [Upstream adoption caveats](docs/UPSTREAM_CAVEATS.md).
@@ -31,17 +32,18 @@ rewording them to bypass license terms.
 
 ## Adding or updating deterministic tools
 
-Every CLI under `tools/` must follow the
-[determinism contract](docs/DETERMINISM.md):
+Every CLI under `tools/` ships in both Python (`tools/python/`) and Go
+(`tools/go/cmd/`) and must follow the [determinism contract](docs/DETERMINISM.md):
 
-- Use Node.js 18+ built-in modules only (no external packages or `node:child_process`).
+- Use Python 3.10+ and Go 1.22+ standard libraries only (no third-party
+  packages, no `subprocess` in `tools/python/`, no `os/exec` in `tools/go/`).
 - Never execute shell commands embedded in input files.
-- Produce byte-identical sorted JSON for identical inputs and implement exit
-  codes `0`, `1`, `2`, and `3`.
-- Include a format-faithful synthetic fixture under `examples/` and unit plus
-  CLI subprocess tests under `tests/`.
-- Register the tool in `README.md`, `skills/engineering-judgement/SKILL.md`,
-  and `tests/routing-and-contracts.test.mjs`.
+- Produce byte-identical sorted JSON across both Python and Go implementations
+  and implement exit codes `0`, `1`, `2`, and `3`.
+- Include a format-faithful synthetic fixture under `examples/`, unit tests in
+  `tests/test_tools.py`, and cross-language parity coverage in
+  `tests/test_parity_and_contracts.py`.
+- Register both CLIs in `README.md` and `skills/engineering-judgement/SKILL.md`.
 
 ## Vendoring or refreshing upstream files
 
@@ -67,21 +69,24 @@ hash to hide unexplained local edits.
 
 ## Verification checks
 
-Run all checks locally with Python 3.10+ and Node.js 18+ (no external packages
-required):
+Run all checks locally with Python 3.10+, Go 1.22+, and Node.js 18+ (for the
+browser feedback test only; no external packages required):
 
 ```sh
 python3 scripts/check_repository.py
 python3 -m unittest discover -s tests -v
-node --test tests/*.test.cjs tests/*.test.mjs examples/casebook/exercises/*.test.mjs
+python3 -m unittest discover -s examples/casebook/exercises -v
+CGO_ENABLED=0 go test ./tools/go/...
+node --test tests/retrieval-check.test.cjs
 ```
 
 `scripts/check_repository.py` checks local links, catalog metadata, MIT
-notices, locked upstream hashes, zero-dependency tool rules, and selected
-sensitive-data patterns; it does not fetch external URLs or verify host
-behavior. The test suites cover repository checks, vendoring, browser feedback,
-all nine CLIs, the runnable regression lab, and companion casebook exercises.
-GitHub Actions runs the same commands.
+notices, locked upstream hashes, zero-dependency Python/Go tool rules, and
+selected sensitive-data patterns; it does not fetch external URLs or verify
+host behavior. The test suites cover repository checks, vendoring, all nine
+CLIs, Python-versus-Go byte-identical parity, the runnable regression lab,
+companion casebook exercises, and browser feedback. GitHub Actions runs the
+same commands.
 
 ## Reporting issues
 

@@ -44,6 +44,7 @@ MCP `2026-07-28`; verify current specification changes before shipping a server.
 
 For engineering-judgment practice verified by code execution rather than
 keyword matching—plus spoiler-free `learner` versus `review` exports—see the
-[casebook examples](../examples/casebook/cases/001-stale-async-response.json)
-and [`tools/casebook.mjs`](../tools/casebook.mjs).
+[casebook examples](../examples/casebook/cases/001-stale-async-response.json),
+[`tools/python/casebook.py`](../tools/python/casebook.py), and
+[`tools/go/cmd/casebook`](../tools/go/cmd/casebook/main.go).
 

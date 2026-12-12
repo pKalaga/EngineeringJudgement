@@ -189,20 +189,21 @@ over rigid process rituals.
 
 Keep repeatable calculation in deterministic local scripts and reserve agent
 reasoning for interpretation and decisions. When this repository's `tools/`
-directory is available, run the relevant zero-dependency CLI instead of doing
-accounting by hand (see [`../../docs/DETERMINISM.md`](../../docs/DETERMINISM.md)):
+directory is available, run either the zero-dependency Python 3 CLI
+(`tools/python/`) or the Go CLI (`tools/go/cmd/`) instead of doing accounting
+by hand (see the [determinism contract](../../docs/DETERMINISM.md)):
 
-| Trigger | Deterministic CLI | What it computes |
-|---|---|---|
-| Regression-test strength or fault-variant review | `node tools/regression.mjs` | Baseline health, `killed` / `survived` / `infra_error` / `not_executed` tallies, and detection rates |
-| Multi-event failure or async race investigation | `node tools/timeline.mjs` | Per-clock ordering, multi-clock uncertainty, reversed-response/lifecycle anomalies, and hypothesis prediction checks |
-| Shared-package or dependency change | `node tools/impact.mjs` | Reverse reachability, exact impact paths, Tarjan SCC cycle-grouped migration waves, and semver compatibility |
-| Chromium interaction or execution trace review | `node tools/trace.mjs` | Merged main-thread busy intervals, exclusive self-time, long-task blocking, network overlap, and comparable deltas |
-| Feature or UX state-machine specification | `node tools/spec-states.mjs` | Dangling/unreachable states, unhandled failure exits, required/excluded conflicts, and Mermaid state diagrams |
-| Option portfolio or capacity-constrained sequencing | `node tools/tradeoffs.mjs` | Capacity totals, dependency cycles, priority-rank vs delivery sequence, and explicit weight sensitivity |
-| Experiment metrics and guardrail evaluation | `node tools/experiment.mjs` | Denominator validation, rates, deltas, guardrail breaches, and controlled vs observational framing |
-| Reusable engineering practice or onboarding cases | `node tools/casebook.mjs` | Indexed cases and spoiler-free `learner` vs `review` exports |
-| Documentation or writing review | `node tools/prose-lint.mjs` | Advisory surface-friction signals outside code blocks and quotes |
+| Trigger | Python CLI | Go CLI | What it computes |
+|---|---|---|---|
+| Regression-test strength or fault-variant review | `python3 tools/python/regression.py` | `go run ./tools/go/cmd/regression` | Baseline health, `killed` / `survived` / `infra_error` / `not_executed` tallies, and detection rates |
+| Multi-event failure or async race investigation | `python3 tools/python/timeline.py` | `go run ./tools/go/cmd/timeline` | Per-clock ordering, multi-clock uncertainty, reversed-response/lifecycle anomalies, and hypothesis prediction checks |
+| Shared-package or dependency change | `python3 tools/python/impact.py` | `go run ./tools/go/cmd/impact` | Reverse reachability, exact impact paths, Tarjan SCC cycle-grouped migration waves, and semver compatibility |
+| Chromium interaction or execution trace review | `python3 tools/python/trace.py` | `go run ./tools/go/cmd/trace` | Merged main-thread busy intervals, exclusive self-time, long-task blocking, network overlap, and comparable deltas |
+| Feature or UX state-machine specification | `python3 tools/python/spec_states.py` | `go run ./tools/go/cmd/spec-states` | Dangling/unreachable states, unhandled failure exits, required/excluded conflicts, and Mermaid state diagrams |
+| Option portfolio or capacity-constrained sequencing | `python3 tools/python/tradeoffs.py` | `go run ./tools/go/cmd/tradeoffs` | Capacity totals, dependency cycles, priority-rank vs delivery sequence, and explicit weight sensitivity |
+| Experiment metrics and guardrail evaluation | `python3 tools/python/experiment.py` | `go run ./tools/go/cmd/experiment` | Denominator validation, rates, deltas, guardrail breaches, and controlled vs observational framing |
+| Reusable engineering practice or onboarding cases | `python3 tools/python/casebook.py` | `go run ./tools/go/cmd/casebook` | Indexed cases and spoiler-free `learner` vs `review` exports |
+| Documentation or writing review | `python3 tools/python/prose_lint.py` | `go run ./tools/go/cmd/prose-lint` | Advisory surface-friction signals outside code blocks and quotes |
 
 ### 7. Verify Before Completion
 

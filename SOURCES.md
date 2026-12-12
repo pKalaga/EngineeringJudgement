@@ -33,7 +33,8 @@ Project-authored files under the root [MIT License](LICENSE) include:
   Zero-dependency deterministic CLIs, synthetic fixtures, runnable labs,
   documentation, and repository validation checks.
 
-`skills/action-oriented-writing/` and `tools/prose-lint.mjs` synthesize widely
+`skills/action-oriented-writing/` and the prose linter
+(`tools/python/prose_lint.py` and `tools/go/cmd/prose-lint`) synthesize widely
 published writing principles in original wording without vendoring external
 guides, passages, or examples. General conceptual influences include the
 [Google Developer Documentation Style Guide](https://developers.google.com/style/),

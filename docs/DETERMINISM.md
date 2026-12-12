@@ -8,9 +8,10 @@ honest outputs.
 
 `EngineeringJudgement` draws one strict boundary:
 
-- **Deterministic CLIs (`tools/*.mjs`)** validate structured inputs, merge
-  intervals, trace dependency paths, detect cycles, tally test outcomes, check
-  state coverage, export clean packets, and lint surface prose friction.
+- **Deterministic CLIs (`tools/python/*.py` and `tools/go/cmd/*`)** validate
+  structured inputs, merge intervals, trace dependency paths, detect cycles,
+  tally test outcomes, check state coverage, export clean packets, and lint
+  surface prose friction.
 - **Engineers and coding agents** frame problems, choose options, interpret
   root causes, weigh tradeoffs, and make ship decisions.
 
@@ -19,17 +20,21 @@ hide adverse findings behind summary averages.
 
 ## CLI guarantees
 
-1. **Zero external dependencies:** Every tool runs offline using Node.js 18+
-   built-in modules (`node:*`).
-2. **Byte-identical output:** Identical inputs and options produce identical
-   normalized output across runs and operating systems. Object keys sort in
-   locale-independent code-point order, numbers use fixed decimal rounding, and
-   wall-clock timestamps or machine paths stay out of analytical payloads.
+1. **Zero external dependencies:** Every Python CLI uses Python 3.10+ standard
+   library modules only, and every Go CLI uses Go 1.22+ standard library
+   packages only (`go.mod` has zero external `require` entries).
+2. **Byte-identical output across languages and platforms:** Identical inputs
+   and options produce identical normalized JSON across repeated runs, across
+   Python and Go implementations, and across operating systems. Object keys
+   sort in locale-independent code-point order, numbers use fixed
+   half-away-from-zero decimal rounding, and wall-clock timestamps or machine
+   paths stay out of analytical payloads.
 3. **Safe stdout-first I/O:** Pure analysis writes JSON (`--format json`) or
    Markdown (`--format markdown`) to `stdout`. File output requires `--output <path>`
    and refuses to overwrite existing files without `--force`.
 4. **No arbitrary command execution:** Tools treat input files strictly as data
-   and never import `node:child_process` or run commands embedded in inputs.
+   and never import `subprocess` (Python) or `os/exec` (Go) or run commands
+   embedded in inputs.
 
 ## Standard exit codes
 

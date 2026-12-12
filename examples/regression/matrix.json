@@ -4,17 +4,17 @@
     {
       "id": "latest-result-wins",
       "invariant": "An older slower response must never overwrite state produced by a newer request.",
-      "seam": "examples/regression/lib/latest-result-wins.mjs"
+      "seam": "examples/regression/lib/latest_result_wins.py"
     },
     {
       "id": "duplicate-action-guard",
       "invariant": "Concurrent submissions while a mutation is in flight must be rejected without invoking the backend twice.",
-      "seam": "examples/regression/lib/duplicate-action-guard.mjs"
+      "seam": "examples/regression/lib/duplicate_action_guard.py"
     },
     {
       "id": "subscription-cleanup",
       "invariant": "Disposing an event bridge must detach its listener so subsequent events are never delivered.",
-      "seam": "examples/regression/lib/subscription-cleanup.mjs"
+      "seam": "examples/regression/lib/subscription_cleanup.py"
     }
   ],
   "variants": [
@@ -22,19 +22,19 @@
       "id": "stale-overwrite",
       "behavior_id": "latest-result-wins",
       "fault": "Omits monotonic request-id guard before committing async search results.",
-      "expected_failing_test": "latest-result-wins ignores slower earlier response"
+      "expected_failing_test": "test_latest_result_wins_ignores_slower_earlier_response"
     },
     {
       "id": "double-submit",
       "behavior_id": "duplicate-action-guard",
       "fault": "Omits in-flight guard so concurrent submissions invoke the backend twice.",
-      "expected_failing_test": "duplicate-action-guard rejects concurrent second submit and recovers after completion"
+      "expected_failing_test": "test_duplicate_action_guard_rejects_concurrent_second_submit"
     },
     {
       "id": "leaked-listener",
       "behavior_id": "subscription-cleanup",
       "fault": "Skips removing the event listener during dispose().",
-      "expected_failing_test": "subscription-cleanup detaches handler so post-dispose events are never delivered"
+      "expected_failing_test": "test_subscription_cleanup_detaches_handler_on_dispose"
     }
   ]
 }

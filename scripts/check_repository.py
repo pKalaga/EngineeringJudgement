@@ -1,5 +1,6 @@
 """Check the public bundle locally, without network calls or dependencies."""
 
+import ast
 import hashlib
 from html.parser import HTMLParser
 import json
@@ -180,19 +181,50 @@ def check_repository(root):
             entry = next((e for e in entries if isinstance(e, dict) and e.get("id") == parts[1]), {})
             if entry.get("source") is not None and relative not in locked:
                 errors.append(f"Unrecorded vendored file: {relative}")
-        if parts[0] == "tools" and len(parts) == 2 and path.suffix == ".mjs":
+        if path.suffix == ".mjs":
+            errors.append(f"Deprecated .mjs file in public bundle: {relative}")
+        if parts[0] == "tools" and len(parts) == 3 and parts[1] == "python" and path.suffix == ".py" and path.name != "__init__.py":
             if f"]({relative})" not in readme:
-                errors.append(f"README is missing tool link: {relative}")
-        if parts[0] == "tools" and path.suffix == ".mjs":
+                errors.append(f"README is missing Python tool link: {relative}")
+        if parts[0] == "tools" and len(parts) == 5 and parts[1] == "go" and parts[2] == "cmd" and path.name == "main.go":
+            if f"]({relative})" not in readme:
+                errors.append(f"README is missing Go tool link: {relative}")
+        if parts[0] == "tools" and len(parts) >= 2 and parts[1] == "python" and path.suffix == ".py":
             try:
-                tool_text = path.read_text(encoding="utf-8")
+                tree = ast.parse(path.read_text(encoding="utf-8"), filename=relative)
+            except (UnicodeDecodeError, SyntaxError) as exc:
+                errors.append(f"Invalid Python syntax in {relative}: {exc}")
+                tree = None
+            if tree is not None:
+                allowed = set(sys.stdlib_module_names) | {"tools"}
+                for node in ast.walk(tree):
+                    if isinstance(node, ast.Import):
+                        for alias in node.names:
+                            top = alias.name.split(".")[0]
+                            if top not in allowed:
+                                errors.append(f"External dependency not allowed in {relative}: {top}")
+                            if top == "subprocess":
+                                errors.append(f"Shell execution import not allowed in deterministic tool {relative}")
+                    elif isinstance(node, ast.ImportFrom) and node.module:
+                        top = node.module.split(".")[0]
+                        if top not in allowed:
+                            errors.append(f"External dependency not allowed in {relative}: {top}")
+                        if top == "subprocess":
+                            errors.append(f"Shell execution import not allowed in deterministic tool {relative}")
+        if parts[0] == "tools" and len(parts) >= 2 and parts[1] == "go" and path.suffix == ".go":
+            try:
+                go_text = path.read_text(encoding="utf-8")
             except UnicodeDecodeError:
-                tool_text = ""
-            for imp in re.findall(r'^\s*import\s+[\s\S]*?from\s+["\']([^"\']+)["\']', tool_text, re.M):
-                if not imp.startswith(("node:", "./", "../")):
-                    errors.append(f"External dependency not allowed in {relative}: {imp}")
-                if imp == "node:child_process":
-                    errors.append(f"Shell execution import not allowed in deterministic tool {relative}")
+                go_text = ""
+            if '"os/exec"' in go_text:
+                errors.append(f"Shell execution import not allowed in deterministic tool {relative}")
+        if relative == "go.mod":
+            try:
+                gomod_text = path.read_text(encoding="utf-8")
+            except UnicodeDecodeError:
+                gomod_text = ""
+            if re.search(r"(?m)^\s*require\b", gomod_text):
+                errors.append("External Go dependencies are not allowed in go.mod")
         if (
             path.name == ".DS_Store" or path.name == ".env"
             or (path.name.startswith(".env.") and path.name != ".env.example")
