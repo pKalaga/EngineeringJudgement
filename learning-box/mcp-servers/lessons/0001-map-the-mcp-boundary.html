@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lesson 0001: Map the MCP boundary</title>
+    <link rel="stylesheet" href="../assets/course.css">
+    <script src="../assets/retrieval-check.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">MCP servers / diagnostic / 5 minutes</p>
+      <h1>Map the MCP boundary</h1>
+
+      <p>
+        Your mission is to engineer MCP servers, not just copy SDK calls. This
+        first exercise finds the right starting depth. Answer from memory; the
+        productive struggle is the lesson.
+      </p>
+
+      <div class="flow" aria-label="MCP participant relationship">
+        <strong>Host</strong>
+        <span aria-hidden="true">contains</span>
+        <strong>Client</strong>
+        <span aria-hidden="true">connects to</span>
+        <strong>Server</strong>
+      </div>
+
+      <p class="muted">
+        The diagram gives only the participant names. You supply their
+        responsibilities and the boundaries between them.
+      </p>
+
+      <form data-retrieval-check>
+        <section class="question">
+          <label for="participants">
+            1. In one or two sentences, distinguish host, client, and server.
+          </label>
+          <textarea
+            id="participants"
+            data-required='[["host"],["client"],["server"]]'
+            autocomplete="off"
+          ></textarea>
+          <p
+            class="feedback"
+            data-feedback-for="participants"
+            role="status"
+            hidden
+          ></p>
+        </section>
+
+        <section class="question">
+          <label for="primitives">
+            2. Name the three core capabilities a server can expose.
+          </label>
+          <textarea
+            id="primitives"
+            data-required='[["tool","tools"],["resource","resources"],["prompt","prompts"]]'
+            autocomplete="off"
+          ></textarea>
+          <p class="feedback" data-feedback-for="primitives" role="status" hidden></p>
+        </section>
+
+        <section class="question">
+          <label for="layers">
+            3. What are the names of these two layers: the layer defining MCP
+            messages, and the layer carrying those messages over stdio or HTTP?
+          </label>
+          <textarea
+            id="layers"
+            data-required='[["data"],["transport"]]'
+            autocomplete="off"
+          ></textarea>
+          <p class="muted">
+            Think "what the message means" versus "how the message travels."
+          </p>
+          <p class="feedback" data-feedback-for="layers" role="status" hidden></p>
+        </section>
+
+        <section class="question">
+          <label for="control">
+            4. Who controls tools, resources, and prompts respectively?
+          </label>
+          <textarea
+            id="control"
+            data-required='[["model","llm"],["application","app","host"],["user","human"]]'
+            autocomplete="off"
+          ></textarea>
+          <p class="feedback" data-feedback-for="control" role="status" hidden></p>
+        </section>
+
+        <div class="actions">
+          <button type="submit">Check my boundary map</button>
+          <a href="../reference/mcp-boundary-map.html">Open the reference</a>
+        </div>
+      </form>
+
+      <p class="muted">
+        This check finds keywords only. It cannot judge whether the roles or
+        relationships are correct. Review your full answers with the reference
+        and your teacher.
+      </p>
+
+      <section class="panel result" data-result aria-live="polite" hidden>
+        <h2>Your route</h2>
+        <p data-result-text></p>
+        <button class="secondary" type="button" data-copy-result>
+          Copy result for your teacher
+        </button>
+      </section>
+
+      <h2>Primary source</h2>
+      <p>
+        After attempting the retrieval check, read the official
+        <a href="https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture">
+          MCP architecture overview
+        </a>
+        and compare its participant and layer definitions with your answers.
+        The companion
+        <a href="https://modelcontextprotocol.io/docs/2026-07-28/learn/server-concepts">
+          server concepts guide
+        </a>
+        explains who controls each server primitive.
+      </p>
+
+      <p class="panel">
+        Ask your teaching agent about anything unclear. When finished, paste
+        the copied result into the chat; that evidence determines lesson 0002.
+      </p>
+    </main>
+  </body>
+</html>

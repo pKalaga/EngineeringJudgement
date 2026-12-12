@@ -1,0 +1,4 @@
+* text=auto eol=lf
+
+# Preserve the exact upstream bytes recorded in vendor-lock.json.
+skills/** -text

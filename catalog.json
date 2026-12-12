@@ -1,0 +1,105 @@
+{
+  "schema_version": 2,
+  "baseline": "engineering-judgement",
+  "license": "MIT",
+  "entries": [
+    {
+      "id": "engineering-judgement",
+      "kind": "skill",
+      "path": "skills/engineering-judgement/SKILL.md",
+      "summary": "Evidence-first baseline and proportional risk routing",
+      "source": null
+    },
+    {
+      "id": "acquire-codebase-knowledge",
+      "kind": "skill",
+      "path": "skills/acquire-codebase-knowledge/SKILL.md",
+      "summary": "Repository context and architecture mapping",
+      "source": "awesome-copilot"
+    },
+    {
+      "id": "systematic-debugging",
+      "kind": "skill",
+      "path": "skills/systematic-debugging/SKILL.md",
+      "summary": "Reproduction, hypothesis testing, and root cause",
+      "source": "superpowers"
+    },
+    {
+      "id": "comprehensive-code-reviewer",
+      "kind": "agent",
+      "path": "skills/comprehensive-code-reviewer/code-reviewer.md",
+      "summary": "Correctness and production-readiness review",
+      "source": "agents"
+    },
+    {
+      "id": "test-driven-development",
+      "kind": "skill",
+      "path": "skills/test-driven-development/SKILL.md",
+      "summary": "Behavior-first implementation and regression control",
+      "source": "superpowers"
+    },
+    {
+      "id": "cloud-solution-architect",
+      "kind": "skill",
+      "path": "skills/cloud-solution-architect/SKILL.md",
+      "summary": "Azure architecture and Well-Architected trade-offs",
+      "source": "microsoft-skills"
+    },
+    {
+      "id": "backend-architect",
+      "kind": "agent",
+      "path": "skills/backend-architect/backend-architect.md",
+      "summary": "API, service boundary, data, and resilience design",
+      "source": "agents"
+    },
+    {
+      "id": "verification-before-completion",
+      "kind": "skill",
+      "path": "skills/verification-before-completion/SKILL.md",
+      "summary": "Fresh evidence before completion claims",
+      "source": "superpowers"
+    },
+    {
+      "id": "application-performance",
+      "kind": "agent",
+      "path": "skills/application-performance/performance-engineer.md",
+      "summary": "Performance, reliability, and scalability evidence",
+      "source": "agents"
+    },
+    {
+      "id": "architect-review",
+      "kind": "agent",
+      "path": "skills/architect-review/architect-review.md",
+      "summary": "System boundaries, patterns, and quality attributes",
+      "source": "agents"
+    },
+    {
+      "id": "requesting-code-review",
+      "kind": "skill",
+      "path": "skills/requesting-code-review/SKILL.md",
+      "summary": "Independent review dispatch and reviewer contract",
+      "source": "superpowers"
+    },
+    {
+      "id": "before-you-build",
+      "kind": "skill",
+      "path": "skills/before-you-build/SKILL.md",
+      "summary": "Product and adoption risk pre-mortem",
+      "source": "agents"
+    },
+    {
+      "id": "teach",
+      "kind": "skill",
+      "path": "skills/teach/SKILL.md",
+      "summary": "Mission-driven teaching and learning records",
+      "source": "mattpocock-skills"
+    },
+    {
+      "id": "action-oriented-writing",
+      "kind": "skill",
+      "path": "skills/action-oriented-writing/SKILL.md",
+      "summary": "Clear, evidence-grounded human communication",
+      "source": null
+    }
+  ]
+}

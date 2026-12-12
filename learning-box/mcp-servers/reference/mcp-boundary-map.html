@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MCP boundary map</title>
+    <link rel="stylesheet" href="../assets/course.css">
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">Reference / MCP 2026-07-28</p>
+      <h1>MCP boundary map</h1>
+
+      <h2>Participants</h2>
+      <div class="flow" aria-label="MCP participant relationship">
+        <strong>Host</strong>
+        <span aria-hidden="true">owns</span>
+        <strong>Client</strong>
+        <span aria-hidden="true">connects to</span>
+        <strong>Server</strong>
+      </div>
+      <dl>
+        <dt><strong>Host</strong></dt>
+        <dd>The AI application coordinating one or more MCP clients.</dd>
+        <dt><strong>Client</strong></dt>
+        <dd>
+          The component maintaining one dedicated connection to one server.
+        </dd>
+        <dt><strong>Server</strong></dt>
+        <dd>The program exposing context and capabilities to clients.</dd>
+      </dl>
+
+      <h2>Layers</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Layer</th>
+            <th>Owns</th>
+            <th>Examples</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Data</td>
+            <td>JSON-RPC semantics and MCP operations</td>
+            <td>Discovery, tools, resources, prompts</td>
+          </tr>
+          <tr>
+            <td>Transport</td>
+            <td>Connection, framing, and authorization</td>
+            <td>stdio, Streamable HTTP</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Server primitives</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Primitive</th>
+            <th>Purpose</th>
+            <th>Controlled by</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Tool</td>
+            <td>Execute a typed operation</td>
+            <td>Model</td>
+          </tr>
+          <tr>
+            <td>Resource</td>
+            <td>Provide read-only context</td>
+            <td>Application</td>
+          </tr>
+          <tr>
+            <td>Prompt</td>
+            <td>Offer a reusable interaction template</td>
+            <td>User</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="panel warning">
+        A server primitive and its approval policy are separate concerns.
+        "Model-controlled" does not mean "executed without human oversight."
+      </p>
+
+      <h2>Sources</h2>
+      <p>
+        <a href="https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture">
+          Official architecture overview
+        </a>
+        ·
+        <a href="https://modelcontextprotocol.io/docs/2026-07-28/learn/server-concepts">
+          Official server concepts
+        </a>
+        ·
+        <a href="../lessons/0001-map-the-mcp-boundary.html">
+          Return to lesson 0001
+        </a>
+      </p>
+    </main>
+  </body>
+</html>
+

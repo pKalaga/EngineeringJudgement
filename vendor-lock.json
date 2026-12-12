@@ -1,0 +1,315 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "awesome-copilot",
+      "repository": "github/awesome-copilot",
+      "revision": "f11a4e441c5ff061b4f8ae37952be8c602e4034e",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "skills/acquire-codebase-knowledge/LICENSE",
+          "upstream_path": "LICENSE",
+          "sha256": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823"
+        },
+        {
+          "path": "skills/acquire-codebase-knowledge/SKILL.md",
+          "upstream_path": "skills/acquire-codebase-knowledge/SKILL.md",
+          "sha256": "7ca01711e1615171b26ce9e2729bedf041348d7fd0f24bc04e0d400dc93e41b9"
+        },
+        {
+          "path": "skills/acquire-codebase-knowledge/assets/templates/ARCHITECTURE.md",
+          "upstream_path": "skills/acquire-codebase-knowledge/assets/templates/ARCHITECTURE.md",
+          "sha256": "3b7a958d153c037a6fc19e35e7e9792650d747491340d83ba831714b6ca02b6c"
+        },
+        {
+          "path": "skills/acquire-codebase-knowledge/assets/templates/CONCERNS.md",
+          "upstream_path": "skills/acquire-codebase-knowledge/assets/templates/CONCERNS.md",
+          "sha256": "d714bef20a5ed8fee1ab5e01041abd18f1d95b93d455e82b371031a6675b6430"
+        },
+        {
+          "path": "skills/acquire-codebase-knowledge/assets/templates/CONVENTIONS.md",
+          "upstream_path": "skills/acquire-codebase-knowledge/assets/templates/CONVENTIONS.md",
+          "sha256": "c20c1dca3226992b785229b4ba2c08caada775bd0e26a85f1185d0600b6f2a37"
+        },
+        {
+          "path": "skills/acquire-codebase-knowledge/assets/templates/INTEGRATIONS.md",
+          "upstream_path": "skills/acquire-codebase-knowledge/assets/templates/INTEGRATIONS.md",
+          "sha256": "60930c9b9aecf63e9c1c19a597bfaba6cab5f44d687e2c751cf034ffe962af25"
+        },
+        {
+          "path": "skills/acquire-codebase-knowledge/assets/templates/STACK.md",
+          "upstream_path": "skills/acquire-codebase-knowledge/assets/templates/STACK.md",
+          "sha256": "0faf167cb857c14f4f8fbdbebf58727440d80c275fa483dedd7a08e2ac3ebe12"
+        },
+        {
+          "path": "skills/acquire-codebase-knowledge/assets/templates/STRUCTURE.md",
+          "upstream_path": "skills/acquire-codebase-knowledge/assets/templates/STRUCTURE.md",
+          "sha256": "29a5a387c894135c41c74a1b3e629ece88707c0a56aa9e4153ec9682f5c0c373"
+        },
+        {
+          "path": "skills/acquire-codebase-knowledge/assets/templates/TESTING.md",
+          "upstream_path": "skills/acquire-codebase-knowledge/assets/templates/TESTING.md",
+          "sha256": "941a0f400441660a5fb9a28f43318f4a13f1a1c79e8cfac03cdf893cd6c3db85"
+        },
+        {
+          "path": "skills/acquire-codebase-knowledge/references/inquiry-checkpoints.md",
+          "upstream_path": "skills/acquire-codebase-knowledge/references/inquiry-checkpoints.md",
+          "sha256": "d06d9de9b30ebfe73a8f1034bfc1f2c4b68e45bd8425d56df8e4d48f06673dce"
+        },
+        {
+          "path": "skills/acquire-codebase-knowledge/references/stack-detection.md",
+          "upstream_path": "skills/acquire-codebase-knowledge/references/stack-detection.md",
+          "sha256": "9baaaaadbebdfd53099875a9f4920d2fcb236efe040655a2d43217a6a31a4c9f"
+        },
+        {
+          "path": "skills/acquire-codebase-knowledge/scripts/scan.py",
+          "upstream_path": "skills/acquire-codebase-knowledge/scripts/scan.py",
+          "sha256": "193d5b9f73a71d6ecc2f39f13f33d96be49d675abe83f5857ddbdc4ae21b7bd9"
+        }
+      ]
+    },
+    {
+      "id": "superpowers",
+      "repository": "obra/superpowers",
+      "revision": "b36e0829c6d0140e93cfef2ca599b1b07d4a7797",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "skills/requesting-code-review/LICENSE",
+          "upstream_path": "LICENSE",
+          "sha256": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400"
+        },
+        {
+          "path": "skills/requesting-code-review/SKILL.md",
+          "upstream_path": "skills/requesting-code-review/SKILL.md",
+          "sha256": "d71cc01ba56d2325cf8af5f7c11837819b63ecd57de0bfdb812f7f3ff7751df8"
+        },
+        {
+          "path": "skills/requesting-code-review/code-reviewer.md",
+          "upstream_path": "skills/requesting-code-review/code-reviewer.md",
+          "sha256": "5eca5fcfd48a50e0a526ce5ffd64bf625d6b81bb46d11795274dae451fe6ffd4"
+        },
+        {
+          "path": "skills/systematic-debugging/LICENSE",
+          "upstream_path": "LICENSE",
+          "sha256": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400"
+        },
+        {
+          "path": "skills/systematic-debugging/SKILL.md",
+          "upstream_path": "skills/systematic-debugging/SKILL.md",
+          "sha256": "808fc5717aa88ad65efff312b11c186294d3e6ee301afb584e2f86599b137787"
+        },
+        {
+          "path": "skills/systematic-debugging/condition-based-waiting-example.ts",
+          "upstream_path": "skills/systematic-debugging/condition-based-waiting-example.ts",
+          "sha256": "40ae5ebe497fdf310200e43fe986552546d0a22837c0d39e855db1cfd33eb88e"
+        },
+        {
+          "path": "skills/systematic-debugging/condition-based-waiting.md",
+          "upstream_path": "skills/systematic-debugging/condition-based-waiting.md",
+          "sha256": "e89fec8400d6cd50f43407cec9fab50976ba4d55d0ec2eb51c0bd68036b54c26"
+        },
+        {
+          "path": "skills/systematic-debugging/defense-in-depth.md",
+          "upstream_path": "skills/systematic-debugging/defense-in-depth.md",
+          "sha256": "1e175fb86fc357e58c6aebf5441e481e1b7868b4380c0456b63a17eefbd18ba7"
+        },
+        {
+          "path": "skills/systematic-debugging/find-polluter.sh",
+          "upstream_path": "skills/systematic-debugging/find-polluter.sh",
+          "sha256": "dd7b8f13c4cc2a24b33ff87b18da9248f3e1c80a085c3316224f69ff0fa5c43c"
+        },
+        {
+          "path": "skills/systematic-debugging/root-cause-tracing.md",
+          "upstream_path": "skills/systematic-debugging/root-cause-tracing.md",
+          "sha256": "6b0622269e098ca1399e123e553fd385f0b6412d88ef0e9c4f5a8ea9cf1cec7b"
+        },
+        {
+          "path": "skills/test-driven-development/LICENSE",
+          "upstream_path": "LICENSE",
+          "sha256": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400"
+        },
+        {
+          "path": "skills/test-driven-development/SKILL.md",
+          "upstream_path": "skills/test-driven-development/SKILL.md",
+          "sha256": "bf1b8216e523851a411e91d429a7c1c2a173e79d88957bc78e348218d50edd54"
+        },
+        {
+          "path": "skills/test-driven-development/writing-good-tests.md",
+          "upstream_path": "skills/test-driven-development/writing-good-tests.md",
+          "sha256": "51471c853306ff92ca8bb41dcaea05f31c0e46b03651f8f3c99754b7172f4ae1"
+        },
+        {
+          "path": "skills/verification-before-completion/LICENSE",
+          "upstream_path": "LICENSE",
+          "sha256": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400"
+        },
+        {
+          "path": "skills/verification-before-completion/SKILL.md",
+          "upstream_path": "skills/verification-before-completion/SKILL.md",
+          "sha256": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3"
+        }
+      ]
+    },
+    {
+      "id": "agents",
+      "repository": "wshobson/agents",
+      "revision": "38e19c20d2b154510b0e624a2e3e186b19b5c527",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "skills/application-performance/LICENSE",
+          "upstream_path": "LICENSE",
+          "sha256": "f89abb55d9f073f38f1703e4518f0613c788c6174be7f13b8dfe48a1c076c746"
+        },
+        {
+          "path": "skills/application-performance/performance-engineer.md",
+          "upstream_path": "plugins/application-performance/agents/performance-engineer.md",
+          "sha256": "893d6d2804013450d0c590a9b2f497406a89a4fcbf4d0f3880b5abc97cad77eb"
+        },
+        {
+          "path": "skills/architect-review/LICENSE",
+          "upstream_path": "LICENSE",
+          "sha256": "f89abb55d9f073f38f1703e4518f0613c788c6174be7f13b8dfe48a1c076c746"
+        },
+        {
+          "path": "skills/architect-review/architect-review.md",
+          "upstream_path": "plugins/comprehensive-review/agents/architect-review.md",
+          "sha256": "09c9710a4d7f23acea644091cd757d391eb7f0be99210a51eb05bbc1c98c0c3b"
+        },
+        {
+          "path": "skills/backend-architect/LICENSE",
+          "upstream_path": "LICENSE",
+          "sha256": "f89abb55d9f073f38f1703e4518f0613c788c6174be7f13b8dfe48a1c076c746"
+        },
+        {
+          "path": "skills/backend-architect/backend-architect.md",
+          "upstream_path": "plugins/backend-api-security/agents/backend-architect.md",
+          "sha256": "b4ace51a888c063d6f8cc5ea9e6cc4dc279692829894ee42ff7fe56872c07fbd"
+        },
+        {
+          "path": "skills/before-you-build/LICENSE",
+          "upstream_path": "LICENSE",
+          "sha256": "f89abb55d9f073f38f1703e4518f0613c788c6174be7f13b8dfe48a1c076c746"
+        },
+        {
+          "path": "skills/before-you-build/SKILL.md",
+          "upstream_path": "plugins/before-you-build/skills/before-you-build/SKILL.md",
+          "sha256": "e5ce9fc6e4efcb3cf5499333db288f678d563ab265ed03c89c1c5708693b595a"
+        },
+        {
+          "path": "skills/before-you-build/references/risk-checklist.md",
+          "upstream_path": "plugins/before-you-build/skills/before-you-build/references/risk-checklist.md",
+          "sha256": "7cb5c4a2c20252f6d084ecac6d05727ccadf5c80513e34d04bb740a0636130fe"
+        },
+        {
+          "path": "skills/comprehensive-code-reviewer/LICENSE",
+          "upstream_path": "LICENSE",
+          "sha256": "f89abb55d9f073f38f1703e4518f0613c788c6174be7f13b8dfe48a1c076c746"
+        },
+        {
+          "path": "skills/comprehensive-code-reviewer/code-reviewer.md",
+          "upstream_path": "plugins/comprehensive-review/agents/code-reviewer.md",
+          "sha256": "1d4be63448f48c10956e4395e54c91fde6874dca26567944aaf657acc7f9e35e"
+        }
+      ]
+    },
+    {
+      "id": "microsoft-skills",
+      "repository": "microsoft/skills",
+      "revision": "7066b58141d8cc66f39356b2ee5bb64d428dcf17",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "skills/cloud-solution-architect/LICENSE",
+          "upstream_path": "LICENSE",
+          "sha256": "d9a1b1e30d633d5732ea18e3cba9538d293ebc53e1a9e4e96ab739e0c5c4f1cb"
+        },
+        {
+          "path": "skills/cloud-solution-architect/SKILL.md",
+          "upstream_path": ".github/skills/cloud-solution-architect/SKILL.md",
+          "sha256": "6087d00943083bd26c5b025597a8e56c034b6c6263b0a4c0fcfa23722a1461db"
+        },
+        {
+          "path": "skills/cloud-solution-architect/references/architecture-styles.md",
+          "upstream_path": ".github/skills/cloud-solution-architect/references/architecture-styles.md",
+          "sha256": "0bd8a4dd82194bb995f1c4c9caccf0ab3248b950e89e33110f767a0c84766522"
+        },
+        {
+          "path": "skills/cloud-solution-architect/references/best-practices.md",
+          "upstream_path": ".github/skills/cloud-solution-architect/references/best-practices.md",
+          "sha256": "6e42cb2995c1da70de75e387d4ddff6bae86a5f292e3cf6ff41d0c474ac427b0"
+        },
+        {
+          "path": "skills/cloud-solution-architect/references/design-patterns.md",
+          "upstream_path": ".github/skills/cloud-solution-architect/references/design-patterns.md",
+          "sha256": "5e9154a40d78d8425827d1b4e3fa72d056949f17767b12f9f6fe7258422222a8"
+        },
+        {
+          "path": "skills/cloud-solution-architect/references/design-principles.md",
+          "upstream_path": ".github/skills/cloud-solution-architect/references/design-principles.md",
+          "sha256": "c4d0e751fb779daf38b5706fdc6c6af1b19d965613c3205e33572668bb7042b2"
+        },
+        {
+          "path": "skills/cloud-solution-architect/references/mission-critical.md",
+          "upstream_path": ".github/skills/cloud-solution-architect/references/mission-critical.md",
+          "sha256": "f87da921f02672d5fbe6adb403af38e4cbb1fa54520c1f4284ecfb5acb60b552"
+        },
+        {
+          "path": "skills/cloud-solution-architect/references/performance-antipatterns.md",
+          "upstream_path": ".github/skills/cloud-solution-architect/references/performance-antipatterns.md",
+          "sha256": "764070bc2cdabb552c69817504d6bb3b0841551c3307e00d20872f0a22f30570"
+        },
+        {
+          "path": "skills/cloud-solution-architect/references/technology-choices.md",
+          "upstream_path": ".github/skills/cloud-solution-architect/references/technology-choices.md",
+          "sha256": "40d7e73a5dff93e40af771a18ea85ed8b36999ef26ee2e6deb23a72cbc6cc751"
+        }
+      ]
+    },
+    {
+      "id": "mattpocock-skills",
+      "repository": "mattpocock/skills",
+      "revision": "6654f6b60cd9d5be8b54c6fafe44346dabeb3b76",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "skills/teach/GLOSSARY-FORMAT.md",
+          "upstream_path": "skills/productivity/teach/GLOSSARY-FORMAT.md",
+          "sha256": "9b99859ec28437668130d8f2ce5a342938970f8a1ed4fd38c3eab4f4b5fff210"
+        },
+        {
+          "path": "skills/teach/LEARNING-RECORD-FORMAT.md",
+          "upstream_path": "skills/productivity/teach/LEARNING-RECORD-FORMAT.md",
+          "sha256": "701fa34b6748aa89e6c960ffb815257f481a7d77fb2900f9028f7edf3fdd6052"
+        },
+        {
+          "path": "skills/teach/LICENSE",
+          "upstream_path": "LICENSE",
+          "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5"
+        },
+        {
+          "path": "skills/teach/MISSION-FORMAT.md",
+          "upstream_path": "skills/productivity/teach/MISSION-FORMAT.md",
+          "sha256": "8cacbb3c0644d3ae0ea4965564797099401a6930a23f7cf462918576587f2418"
+        },
+        {
+          "path": "skills/teach/RESOURCES-FORMAT.md",
+          "upstream_path": "skills/productivity/teach/RESOURCES-FORMAT.md",
+          "sha256": "e9cacf34026e11a8d1c8f9de88abe5bcbf654f4ebdb25cae8c0de0d5f48f44ec"
+        },
+        {
+          "path": "skills/teach/SKILL.md",
+          "upstream_path": "skills/productivity/teach/SKILL.md",
+          "sha256": "a32df9dcdfc0c4fdc1c98e1ed3940c5f56b84c1aa90ff60346f32b8b53915b43"
+        },
+        {
+          "path": "skills/teach/agents/openai.yaml",
+          "upstream_path": "skills/productivity/teach/agents/openai.yaml",
+          "sha256": "5856f3ae8aec742f1499c640aecdd5f1d6af5fa210a7c6ec794de8263a6f733f"
+        }
+      ]
+    }
+  ]
+}
