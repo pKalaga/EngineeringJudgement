@@ -1,9 +1,9 @@
 # Learning Box
 
 This directory provides an example workspace for the
-[Teach skill](../skills/teach/SKILL.md). Each subdirectory has one learning
-mission, public resources, lessons, references, and reusable assets.
-Personal notes and learning records belong in a private copy, not this bundle.
+[Teach skill](../skills/teach/SKILL.md). Each subdirectory owns one learning
+mission, public resources, lessons, references, and reusable assets. Keep
+personal notes and learning records in a private copy outside this repository.
 
 ## Workspaces
 
@@ -25,23 +25,25 @@ learning-box/
     └── learning-records/
 ```
 
-`NOTES.md` and `learning-records/` are local state and are ignored by Git.
-A lesson is not a learning record: records follow demonstrated understanding,
-not a generated score.
+Git ignores `NOTES.md` and `learning-records/` as local learner state. Add a
+learning record only after demonstrated understanding changes what to teach
+next—never from an automated keyword score alone.
 
 ## Try the example
 
-Open `mcp-servers/lessons/0001-map-the-mcp-boundary.html` in a browser.
-The page uses local CSS and JavaScript. Answers stay in the page unless you
-choose to copy and share them. There is no analytics or remote script.
+1. Open [Lesson 0001: Map the MCP boundary](mcp-servers/lessons/0001-map-the-mcp-boundary.html)
+   in your browser.
+2. Answer from memory, then compare your wording against the
+   [MCP boundary reference](mcp-servers/reference/mcp-boundary-map.html).
 
-The automated check looks for keywords, not correct relationships.
-Use the reference and review the full answers with your teacher before
-deciding what to learn next. Protocol links are pinned to MCP 2026-07-28;
-check the current specification before implementing a server.
+The page uses local CSS and JavaScript and loads no analytics or remote
+scripts. Your answers stay in the browser unless you copy and share them. The
+built-in check detects keywords only, not correct relationships; review your
+full answers with a teacher or peer before advancing. Protocol links target
+MCP `2026-07-28`; verify current specification changes before shipping a server.
 
-For engineering-judgment exercises verified by real code execution rather than
-keyword matching—and spoiler-free `learner` vs `review` case exports—see
-[`examples/casebook/`](../examples/casebook/cases/001-stale-async-response.json)
+For engineering-judgment practice verified by code execution rather than
+keyword matching—plus spoiler-free `learner` versus `review` exports—see the
+[casebook examples](../examples/casebook/cases/001-stale-async-response.json)
 and [`tools/casebook.mjs`](../tools/casebook.mjs).
 

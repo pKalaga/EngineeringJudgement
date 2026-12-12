@@ -11,11 +11,11 @@ identify the highest-consequence uncertainty, gather evidence, choose the
 smallest sound change, and verify the exact claim before declaring success.
 
 This skill is an original synthesis. The MIT-licensed source artifacts that
-informed it are retained as sibling entries in the curated `skills/` catalog.
-Other research sources are linked, not bundled. See
-[`SOURCES.md`](../../SOURCES.md) for provenance and license boundaries, and
-[`docs/UPSTREAM_CAVEATS.md`](../../docs/UPSTREAM_CAVEATS.md) for rules in
-vendored prompts that should be applied conditionally rather than dogmatically.
+informed it live as sibling entries in `skills/`. Other research sources are
+linked, not bundled. See
+[Sources and license boundaries](../../SOURCES.md) for provenance and license
+boundaries, and [Upstream adoption caveats](../../docs/UPSTREAM_CAVEATS.md) for
+rules in vendored prompts that apply conditionally rather than dogmatically.
 Treat the retained files as selectable workflows, not as instructions to run
 every workflow. Follow the host's instruction hierarchy and available tools.
 
@@ -57,8 +57,8 @@ Evidence needed:
 Risk tier:
 ```
 
-For a trivial, local, reversible change this can be one sentence. For a risky
-change it becomes the backbone of the review.
+For a small, local, reversible change, keep this brief to one sentence. For a
+risky change, use it as the backbone of the review.
 
 ## Risk Tiers
 
@@ -202,6 +202,7 @@ accounting by hand (see [`../../docs/DETERMINISM.md`](../../docs/DETERMINISM.md)
 | Option portfolio or capacity-constrained sequencing | `node tools/tradeoffs.mjs` | Capacity totals, dependency cycles, priority-rank vs delivery sequence, and explicit weight sensitivity |
 | Experiment metrics and guardrail evaluation | `node tools/experiment.mjs` | Denominator validation, rates, deltas, guardrail breaches, and controlled vs observational framing |
 | Reusable engineering practice or onboarding cases | `node tools/casebook.mjs` | Indexed cases and spoiler-free `learner` vs `review` exports |
+| Documentation or writing review | `node tools/prose-lint.mjs` | Advisory surface-friction signals outside code blocks and quotes |
 
 ### 7. Verify Before Completion
 

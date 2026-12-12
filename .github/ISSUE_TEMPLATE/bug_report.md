@@ -20,5 +20,5 @@ Explain what should happen and what happened.
 
 ## Evidence
 
-Include relevant commands, exit codes, or redacted output.
-Do not report credentials or sensitive issues here; use SECURITY.md.
+Include exact commands, exit codes, and redacted output.
+Do not post credentials or security issues here; follow the [security policy](../../SECURITY.md).

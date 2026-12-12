@@ -23,6 +23,10 @@ const TOOL_SPECS = [
     sampleArgs: ["waves", "--manifests-dir", path.join(ROOT, "examples", "impact", "packages")],
   },
   {
+    name: "prose-lint.mjs",
+    sampleArgs: ["check", path.join(ROOT, "examples", "prose-lint", "draft-with-friction.md")],
+  },
+  {
     name: "regression.mjs",
     sampleArgs: ["validate", path.join(ROOT, "examples", "regression", "matrix.json")],
   },

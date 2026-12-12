@@ -1,33 +1,57 @@
 # EngineeringJudgement
 
-Evidence-first engineering workflows and zero-dependency deterministic analysis
-tools for engineers and AI coding assistants. Start with a proportional
-baseline, offload repeatable accounting to local offline CLIs, and select a
-specialist only for the uncertainty that matters.
+Evidence-first engineering skills and zero-dependency deterministic analysis
+CLIs for engineers and AI coding assistants. Use the baseline skill to structure
+decisions, run local CLIs for repeatable accounting, and load a specialist only
+when its trigger applies.
 
-The repository combines:
-- **Skills and prompts (`skills/`):** original baseline and writing skills plus
+The repository ships three standalone layers with no package installation,
+daemon, or agent framework:
+
+- **Skills and prompts (`skills/`):** Original baseline and writing skills plus
   pinned MIT-licensed upstream snapshots.
-- **Deterministic CLIs (`tools/`):** eight standalone Node.js `.mjs` calculators
-  for regression strength, failure timelines, dependency impact, interaction
-  traces, state specifications, portfolio tradeoffs, experiment guardrails, and
-  spoiler-free learning casebooks.
-- **Runnable examples (`examples/`, `learning-box/`):** format-faithful
-  synthetic fixtures and behavior-checked practice exercises.
+- **Deterministic CLIs (`tools/`):** Nine offline Node.js `.mjs` tools for
+  regression strength, failure timelines, dependency impact, interaction traces,
+  state specifications, portfolio tradeoffs, experiment guardrails, casebook
+  exports, and advisory prose linting.
+- **Runnable examples (`examples/`, `learning-box/`):** Format-faithful
+  fixtures, a runnable fault-variant lab, and behavior-checked exercises.
 
-No package installation, daemon, or agent framework is required.
+## Quick start
 
-## Start here
+Run one deterministic check right away (requires Node.js 18+):
 
-1. Read [`engineering-judgement`](skills/engineering-judgement/SKILL.md).
+```sh
+node tools/impact.mjs affected \
+  --manifests-dir examples/impact/packages \
+  --changed @demo/core \
+  --new-version @demo/core=2.0.0 \
+  --format markdown
+```
+
+Expected output opens with:
+
+```text
+# Change-impact report
+
+- Status: `adverse`
+- Changed packages: `@demo/core`
+- Affected local consumers: 5
+- Incompatible ranges: 3 (unknown: 0)
+- Cycles in affected subgraph: 1
+```
+
+To use the baseline workflow with an AI coding assistant:
+
+1. Read [Engineering judgement](skills/engineering-judgement/SKILL.md).
 2. Give your assistant the goal, relevant files, constraints, and required behavior.
-3. Run the relevant tool under `tools/` for repeatable calculations instead of
-   estimating timelines, dependency paths, trace intervals, or variant counts by hand.
-4. Load a specialist skill only when its trigger applies, and review
-   [`docs/UPSTREAM_CAVEATS.md`](docs/UPSTREAM_CAVEATS.md) for non-dogmatic
-   adoption boundaries on vendored prompts.
+3. Run the matching CLI in `tools/` instead of calculating timelines, dependency
+   paths, trace intervals, or test-variant tallies by hand.
+4. Load a specialist skill only when its trigger applies, and check the
+   [upstream adoption caveats](docs/UPSTREAM_CAVEATS.md) before applying rigid
+   rules from vendored prompts.
 
-For example:
+Example prompt:
 
 ```text
 Apply skills/engineering-judgement/SKILL.md to this bug.
@@ -36,33 +60,33 @@ and run the regression test and relevant repository checks.
 Report remaining uncertainty without claiming untested behavior works.
 ```
 
-If your assistant cannot load skills, provide the relevant prompt as context.
-Host instructions and tool permissions take precedence.
-Agent prompts keep their upstream filenames and metadata; adapt model names and
-dispatch instructions to your host rather than assuming they are portable.
-References to upstream plugins or other agents do not install those integrations.
+If your assistant cannot load skills automatically, paste the chosen prompt as
+context. Host instructions and tool permissions always take precedence. Agent
+prompts keep their upstream filenames and metadata; adapt model names and
+dispatch steps to your host. References to upstream plugins or external agents
+do not install those integrations.
 
 ## Deterministic tools
 
-All CLIs run offline on Node.js 18+ with zero external dependencies, canonical
-sorted JSON (`--format json`) or Markdown (`--format markdown`), `stdout` by
-default, overwrite protection (`--output` refuses overwrite without `--force`),
-and standardized exit codes (`0` ok, `1` `--strict` finding, `2` invalid input,
-`3` existing output). See [`docs/DETERMINISM.md`](docs/DETERMINISM.md) and
-[`docs/ADAPTING.md`](docs/ADAPTING.md).
+Every CLI runs offline on Node.js 18+ with zero external dependencies, writes
+canonical sorted JSON (`--format json`) or Markdown (`--format markdown`) to
+`stdout`, and refuses to overwrite `--output` without `--force`. See the
+[determinism contract](docs/DETERMINISM.md) for exit codes and guarantees, and
+the [adaptation guide](docs/ADAPTING.md) for connecting another repository.
 
 | Tool | What it computes deterministically | Synthetic example |
 |---|---|---|
-| [`tools/regression.mjs`](tools/regression.mjs) | Baseline health, `killed` / `survived` / `infra_error` / `not_executed` tallies, and detection rates | [`examples/regression/`](examples/regression/matrix.json) (runnable JS lab via `node examples/regression/run-matrix.mjs`) |
-| [`tools/timeline.mjs`](tools/timeline.mjs) | Per-clock ordering, multi-clock uncertainty, reversed-response and unclosed-lifecycle anomalies, and hypothesis checks | [`examples/timeline/`](examples/timeline/stale-response.jsonl) |
-| [`tools/impact.mjs`](tools/impact.mjs) | Reverse reachability, exact impact paths, Tarjan SCC cycle-grouped migration waves, semver compatibility, and separate co-change hints | [`examples/impact/`](examples/impact/packages/core/package.json) |
-| [`tools/trace.mjs`](tools/trace.mjs) | Merged Chromium main-thread busy intervals (no nested double-counting), exclusive self-time, long-task blocking, network overlap, and deltas | [`examples/trace/`](examples/trace/filter-list-before.json) |
-| [`tools/spec-states.mjs`](tools/spec-states.mjs) | Dangling/unreachable states, unhandled failure exits, required/excluded conflicts, lifecycle coverage, and Mermaid state diagrams | [`examples/spec-states/`](examples/spec-states/filtered-list-bulk-archive.json) |
-| [`tools/tradeoffs.mjs`](tools/tradeoffs.mjs) | Capacity totals, dependency cycles, priority-rank vs delivery sequence, and user-supplied weight sensitivity | [`examples/tradeoffs/`](examples/tradeoffs/roadmap-options.json) |
-| [`tools/experiment.mjs`](tools/experiment.mjs) | Denominator validation, rates, deltas, guardrail breaches, and controlled vs observational framing | [`examples/experiment/`](examples/experiment/faster-search-higher-errors.json) |
-| [`tools/casebook.mjs`](tools/casebook.mjs) | Casebook validation, indexing, and spoiler-free `learner` vs `review` exports | [`examples/casebook/`](examples/casebook/cases/001-stale-async-response.json) |
+| [`tools/regression.mjs`](tools/regression.mjs) | Baseline health, `killed` / `survived` / `infra_error` / `not_executed` tallies, and detection rates | [Regression matrix](examples/regression/matrix.json) (run lab with `node examples/regression/run-matrix.mjs`) |
+| [`tools/timeline.mjs`](tools/timeline.mjs) | Per-clock ordering, multi-clock uncertainty, reversed-response and unclosed-lifecycle anomalies, and hypothesis checks | [Stale-response log](examples/timeline/stale-response.jsonl) |
+| [`tools/impact.mjs`](tools/impact.mjs) | Reverse reachability, exact impact paths, Tarjan SCC cycle-grouped migration waves, semver compatibility, and separate co-change hints | [Sample workspace](examples/impact/packages/core/package.json) |
+| [`tools/trace.mjs`](tools/trace.mjs) | Merged Chromium main-thread busy intervals without nested double-counting, self-time attribution, long-task blocking, network overlap, and deltas | [Filter-list trace](examples/trace/filter-list-before.json) |
+| [`tools/spec-states.mjs`](tools/spec-states.mjs) | Dangling or unreachable states, unhandled failure exits, required/excluded conflicts, lifecycle coverage, and Mermaid state diagrams | [Bulk-archive spec](examples/spec-states/filtered-list-bulk-archive.json) |
+| [`tools/tradeoffs.mjs`](tools/tradeoffs.mjs) | Capacity totals, dependency cycles, priority-rank versus delivery sequence, and user-supplied weight sensitivity | [Roadmap options](examples/tradeoffs/roadmap-options.json) |
+| [`tools/experiment.mjs`](tools/experiment.mjs) | Denominator validation, rates, deltas, guardrail breaches, and controlled versus observational framing | [Search experiment](examples/experiment/faster-search-higher-errors.json) |
+| [`tools/casebook.mjs`](tools/casebook.mjs) | Casebook validation, indexing, and spoiler-free `learner` versus `review` exports | [Stale-response case](examples/casebook/cases/001-stale-async-response.json) |
+| [`tools/prose-lint.mjs`](tools/prose-lint.mjs) | Advisory Markdown surface checks (minimizers, vague links, Latin abbreviations, dummy subjects, stacked hedges, legacy terms, glossaries) | [Sample draft](examples/prose-lint/draft-with-friction.md) |
 
-## Catalog
+## Skill catalog
 
 | Entry | Format | Use when |
 |---|---|---|
@@ -79,16 +103,17 @@ and standardized exit codes (`0` ok, `1` `--strict` finding, `2` invalid input,
 | [Requesting code review](skills/requesting-code-review/SKILL.md) | Skill and template | Preparing an exact change range for independent review |
 | [Before you build](skills/before-you-build/SKILL.md) | Skill | Testing demand and adoption assumptions before implementation |
 | [Teach](skills/teach/SKILL.md) | Skill | Building a mission-driven learning workspace |
-| [Action-oriented writing](skills/action-oriented-writing/SKILL.md) | Skill, original | Writing clear, evidence-grounded text for a reader |
+| [Action-oriented writing](skills/action-oriented-writing/SKILL.md) | Skill, original | Writing clear, scannable, evidence-grounded prose |
 
-[`catalog.json`](catalog.json) records entry paths, formats, summaries, and
-source identifiers. [`SOURCES.md`](SOURCES.md) explains provenance and exclusions.
-Required upstream support files are included alongside their prompts.
+The [catalog manifest](catalog.json) records entry paths, formats, summaries,
+and source IDs. [Sources and license boundaries](SOURCES.md) documents pinned
+revisions and excluded research. Every vendored prompt includes its required
+support files and upstream `LICENSE`.
 
 ## Install a skill
 
-Copy the chosen folder into a skill directory supported by your assistant.
-Keep its `LICENSE` and support files. For example, if your host supports
+Copy the skill folder you want into a skill directory that your assistant
+supports, keeping its `LICENSE` and support files intact. If your host reads
 `~/.agents/skills`, run from this repository's root:
 
 ```sh
@@ -97,24 +122,27 @@ cp -R skills/engineering-judgement ~/.agents/skills/
 cp LICENSE ~/.agents/skills/engineering-judgement/LICENSE
 ```
 
-This is a file-copy example, not a universal registration command.
-If that destination already exists, compare it first to avoid merging versions.
-Follow your host's documentation for discovery and activation.
-Some skills require separate tools: the codebase scanner needs Python and Git;
-code-review dispatch needs an assistant that supports independent agents.
+If that destination already exists, compare the two folders first so you do not
+mix versions. Follow your host's documentation for discovery and activation.
+Check tool prerequisites before using a skill: `acquire-codebase-knowledge`
+needs Python and Git, and `requesting-code-review` assumes a host that can
+launch an independent reviewer.
 
-## Learning example
+## Practice and learning
 
-[`learning-box/`](learning-box/README.md) contains an MCP boundary exercise and
-shared HTML, CSS, and JavaScript assets. Open the
-[first lesson](learning-box/mcp-servers/lessons/0001-map-the-mcp-boundary.html)
-in a browser. It needs no build, server, or remote script.
-Keyword feedback is a recall aid, not proof of conceptual understanding.
-Private notes and learner records are deliberately excluded from distribution.
+- **Behavior-checked casebooks (`examples/casebook/`):** Run
+  `node tools/casebook.mjs export examples/casebook/cases --mode learner` for
+  spoiler-free prompts and `node --test examples/casebook/exercises/*.test.mjs`
+  to check runnable companion exercises.
+- **Browser learning workspace (`learning-box/`):** Open the
+  [MCP boundary lesson](learning-box/mcp-servers/lessons/0001-map-the-mcp-boundary.html)
+  directly in a browser (no build, server, or remote script). Its keyword check
+  is a recall warm-up only, not proof of conceptual mastery. See the
+  [learning workspace guide](learning-box/README.md).
 
 ## Validate and contribute
 
-Requires Python 3.10+ and Node.js 18+ for repository checks and deterministic tool tests:
+Install Python 3.10+ and Node.js 18+, then run the offline validation suite:
 
 ```sh
 python3 scripts/check_repository.py
@@ -122,20 +150,20 @@ python3 -m unittest discover -s tests -v
 node --test tests/*.test.cjs tests/*.test.mjs examples/casebook/exercises/*.test.mjs
 ```
 
-Checks run offline. They verify the catalog, local links, vendored checksums,
-license coverage, zero-dependency CLI determinism, runnable synthetic labs, and
-common publication-hygiene patterns. They do not certify ownership, legal
-clearance, external link availability, or agent performance.
-See [CONTRIBUTING.md](CONTRIBUTING.md) for changes and upstream refreshes.
+These checks verify the catalog, local links, vendored SHA-256 hashes, MIT
+notices, zero-dependency CLI determinism, runnable synthetic labs, and selected
+publication-hygiene patterns. They do not prove copyright ownership, legal
+clearance, external link uptime, or model behavior. Read the
+[contributing guide](CONTRIBUTING.md) before opening a pull request.
 
 ## License
 
-Original contributions use the [MIT License](LICENSE).
-Vendored files retain their upstream MIT licenses and copyright notices;
-see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-Non-MIT research artifacts are linked in `SOURCES.md`, not redistributed or
-relicensed. External documentation and linked projects retain their own terms.
+Original content uses the [MIT License](LICENSE). Vendored files retain their
+upstream MIT licenses and copyright notices in
+[Third-party notices](THIRD_PARTY_NOTICES.md). Non-MIT research sources are
+linked in [Sources and license boundaries](SOURCES.md), not redistributed or
+relicensed. Linked external documentation keeps its own terms.
 
-Contributors must have permission to publish their submissions, including any
-employer-owned material. The license grants no rights to third-party trademarks
-and implies no endorsement by upstream authors or their organizations.
+You must have permission to publish any contribution you submit, including
+employer-owned material. This license grants no rights to third-party
+trademarks and implies no endorsement by upstream authors or organizations.

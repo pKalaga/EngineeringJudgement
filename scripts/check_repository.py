@@ -71,8 +71,9 @@ def local_links(path, text):
         return parser.links
     if path.suffix != ".md":
         return []
-    # Examples of Markdown inside fenced blocks are not document links.
+    # Examples of Markdown inside fenced blocks or inline code are not document links.
     text = re.sub(r"(?ms)^([ \t]*)(`{3,}|~{3,}).*?^\1\2[ \t]*$", "", text)
+    text = re.sub(r"(`+)([^`]*?)\1", "", text)
     return re.findall(r"\[[^\]\n]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)", text)
 
 

@@ -1,11 +1,11 @@
-# Sources and license boundaries
+# Sources and License Boundaries
 
-The public bundle contains original material and MIT-licensed upstream files.
-[`vendor-lock.json`](vendor-lock.json) records exact repositories, commits,
-upstream paths, local paths, and SHA-256 checksums for every vendored file and
-license. Upstream snapshots are not edited or reformatted.
+This repository ships original material alongside unmodified MIT-licensed
+upstream snapshots. The [vendor lockfile](vendor-lock.json) records exact
+repositories, 40-character commit SHAs, upstream and local paths, and SHA-256
+hashes for every vendored file and license.
 
-## Bundled sources
+## Bundled MIT sources
 
 | Source ID | Repository and pinned revision | Included entries |
 |---|---|---|
@@ -15,43 +15,48 @@ license. Upstream snapshots are not edited or reformatted.
 | `microsoft-skills` | [microsoft/skills](https://github.com/microsoft/skills/tree/7066b58141d8cc66f39356b2ee5bb64d428dcf17) at `7066b58141d8cc66f39356b2ee5bb64d428dcf17` | Cloud solution architect and references |
 | `mattpocock-skills` | [mattpocock/skills](https://github.com/mattpocock/skills/tree/6654f6b60cd9d5be8b54c6fafe44346dabeb3b76) at `6654f6b60cd9d5be8b54c6fafe44346dabeb3b76` | Teach, format documents, and agent metadata |
 
-The root `LICENSE` at each pinned revision was retrieved and checked for the
-MIT grant and copyright notice. A byte-for-byte copy accompanies every
-vendored skill folder. [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) maps
-those notices to sources. No upstream plugin framework is bundled.
+Each source's root `LICENSE` at its pinned commit was verified for the MIT
+grant and copyright notice, and an exact copy accompanies every vendored skill
+folder. See [Third-party notices](THIRD_PARTY_NOTICES.md) for notice mappings.
+Only the selected prompts and their required support files are bundled—never an
+upstream plugin runtime.
 
-Support files complete workflows that previously referred to missing assets.
-Only the selected prompts and their support files are included, not entire
-upstream repositories. References to other plugins, tools, or agents remain
-upstream context and may require a separate installation.
+## Original project material
 
-## Original material
+Project-authored files under the root [MIT License](LICENSE) include:
 
-`skills/engineering-judgement/` is an original evidence-first workflow.
-It synthesizes general practices rather than concatenating upstream prompts.
-`skills/action-oriented-writing/` contains project-authored writing guidance
-and fictional examples. The learning exercise and repository tooling are
-project-authored material.
+- `skills/engineering-judgement/` — Original evidence-first workflow synthesizing
+  general practices rather than concatenating upstream prompts.
+- `skills/action-oriented-writing/` — Original technical and human-facing
+  writing skill, quick reference, and fictional examples.
+- `tools/`, `examples/`, `docs/`, `scripts/`, `tests/`, and `learning-box/` —
+  Zero-dependency deterministic CLIs, synthetic fixtures, runnable labs,
+  documentation, and repository validation checks.
 
-Earlier writing provenance identified general influences from William Zinsser's
-*On Writing Well*, ASD-STE100, and
-[Wikipedia's writing-pattern discussion](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing).
-Those works are not vendored, and no book passages or Wikipedia examples are
-included. These influences do not grant redistribution rights to those sources.
-The project does not claim ASD-STE100 certification.
+`skills/action-oriented-writing/` and `tools/prose-lint.mjs` synthesize widely
+published writing principles in original wording without vendoring external
+guides, passages, or examples. General conceptual influences include the
+[Google Developer Documentation Style Guide](https://developers.google.com/style/),
+[Diátaxis](https://diataxis.fr/), the
+[MDN Web Docs Writing Style Guide](https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Writing_style_guide),
+the [GitLab Documentation Style Guide](https://docs.gitlab.com/development/documentation/styleguide/),
+the [Microsoft Writing Style Guide](https://learn.microsoft.com/en-us/style-guide/welcome/),
+[GOV.UK Content Design](https://guidance.publishing.service.gov.uk/),
+[U.S. Federal Plain Language Guidelines](https://github.com/GSA/plainlanguage.gov),
+ISO 24495-1:2023, ASD-STE100, William Zinsser's *On Writing Well*,
+[Wikipedia's "Signs of AI writing"](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing),
+and [Vale's](https://github.com/errata-ai/vale) prose-linting concepts. These
+citations do not claim formal certification or grant rights to those sources.
 
-The repository's earlier provenance record describes these two skills as
-original material. That record and a checksum cannot establish copyright
-ownership or employer authorization. Submitters must confirm publication
-rights; see [CONTRIBUTING.md](CONTRIBUTING.md).
+Provenance records and checksums cannot establish copyright ownership or
+employer authorization. Contributors must confirm publication rights before
+submitting; see the [contributing guide](CONTRIBUTING.md).
 
 ## Research sources excluded from the MIT bundle
 
-The earlier collection included the following Trail of Bits files under
-CC-BY-SA-4.0. They are excluded rather than relabeled as MIT or rewritten to
-evade share-alike obligations.
-
-All paths below refer to
+The following Trail of Bits files carry a CC-BY-SA-4.0 license and are excluded
+rather than relabeled as MIT or rewritten to bypass share-alike obligations.
+All paths refer to
 [trailofbits/skills at `7dee682744c44a5a466c3280644b8439272eed2e`](https://github.com/trailofbits/skills/tree/7dee682744c44a5a466c3280644b8439272eed2e).
 
 | Research artifact | Upstream path |
@@ -63,7 +68,6 @@ All paths below refer to
 | SARIF parsing | `plugins/static-analysis/skills/sarif-parsing/SKILL.md` |
 | Adversarial modeler | `plugins/differential-review/agents/adversarial-modeler.md` |
 
-If you acquire these separately, preserve their attribution and comply with
-their applicable license. They are not catalog entries or dependencies here.
-Internal handoffs, personal installation details, notes, and learner records
-are also excluded from the public bundle.
+If you obtain these files separately, preserve their attribution and follow
+CC-BY-SA-4.0. Private handoffs, personal installation notes, and learner
+records are also excluded from this repository.

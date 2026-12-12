@@ -1,8 +1,8 @@
-# Third-party notices
+# Third-Party Notices
 
-Vendored prompts and support files retain their upstream MIT licenses.
-The project license does not replace the notices below.
-Keep the accompanying `LICENSE` when copying or redistributing a skill folder.
+Vendored prompts and support files retain their upstream MIT licenses; the root
+project license does not replace them. Keep each folder's `LICENSE` file intact
+when copying or redistributing a vendored skill.
 
 | Source | Copyright notice | Local license copies |
 |---|---|---|
@@ -12,10 +12,10 @@ Keep the accompanying `LICENSE` when copying or redistributing a skill folder.
 | Microsoft skills | Copyright (c) Microsoft Corporation. | [Cloud solution architect](skills/cloud-solution-architect/LICENSE) |
 | Matt Pocock skills | Copyright (c) 2026 Matt Pocock | [Teach](skills/teach/LICENSE) |
 
-All five sources use the MIT permission grant and warranty disclaimer.
-Their complete, unmodified license texts are included at the linked paths.
-Exact revisions, file-level checksums, and upstream license paths are recorded
-in [vendor-lock.json](vendor-lock.json).
+All five sources grant permission under the MIT License and include their
+complete unmodified license text at the paths above. The
+[vendor lockfile](vendor-lock.json) records exact commit SHAs, file checksums,
+and upstream license paths.
 
-Linked research and documentation are not part of this distribution and retain
-their own licenses. Upstream names identify provenance, not endorsement.
+Linked external research and documentation keep their own licenses. Upstream
+names identify provenance, not endorsement.

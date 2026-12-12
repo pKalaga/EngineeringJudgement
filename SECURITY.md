@@ -1,18 +1,28 @@
-# Security and sensitive information
+# Security and Sensitive Information
 
-This repository distributes prompts, a local learning example, and maintenance
-scripts. Prompts do not grant tool permissions or replace your assistant's
-instruction hierarchy. Review commands before using them in another codebase.
-Upstream prompts may assume integrations or permissions that your host lacks.
+Do not post exposed credentials, internal documents, or exploitable findings in
+a public issue.
 
-If you find an exposed credential, internal document, or exploitable issue,
-do not post the sensitive material in a public issue.
-Use the repository's **Security > Report a vulnerability** option if enabled.
-If private reporting is unavailable, do not publish the details; request a
-private reporting channel without including the sensitive content.
-There is no promised response deadline or paid support.
+## Report a sensitive finding
 
-Repository checks flag selected credential formats and internal-data patterns.
-They are not a complete secret scanner or a guarantee of safe agent behavior.
-Before publication, inspect the staged files and any existing Git history.
-Ignoring or deleting a file does not remove it from earlier commits.
+1. Open **Security > Report a vulnerability** on GitHub if private reporting is
+   enabled.
+2. If private reporting is unavailable, request a private channel without
+   including any sensitive content in public text.
+
+Maintainers offer no guaranteed response deadline or paid support.
+
+## Prompt and tool boundaries
+
+This repository distributes Markdown prompts, offline deterministic Node.js
+CLIs (`tools/`), synthetic examples, and repository maintenance scripts.
+
+- **Prompts grant no permissions:** Skill files never override your assistant's
+  instruction hierarchy or tool approvals. Review commands before running them
+  in another codebase.
+- **Core CLIs never shell out:** Tools under `tools/` treat input files strictly
+  as data and do not import `node:child_process`.
+- **Hygiene checks are partial:** `scripts/check_repository.py` flags selected
+  credential formats and internal-reference patterns, not every secret type.
+  Inspect staged diffs and Git history before publishing; deleting or ignoring
+  a file does not scrub it from earlier commits.

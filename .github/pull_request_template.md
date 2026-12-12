@@ -1,15 +1,15 @@
 ## Change
 
-Describe the problem, intended behavior, and affected workflows.
+State the problem, intended behavior, and affected workflows or tools.
 
 ## Evidence
 
-List checks run and their results. Distinguish untested behavior from verified results.
+List the exact commands you ran and their results. Separate untested behavior from verified checks.
 
 ## Publication checklist
 
-- [ ] I have permission to publish this material under MIT.
-- [ ] No private data, internal handoffs, or credentials are included.
-- [ ] Vendored licenses, source paths, and checksums are retained.
-- [ ] Catalog and documentation match the distributed files.
-- [ ] Repository checks and tests pass.
+- [ ] You have permission to publish this material under MIT.
+- [ ] No private data, internal handoffs, or credentials appear in the diff.
+- [ ] Vendored licenses, pinned commits, and checksums remain intact.
+- [ ] `catalog.json`, `README.md`, and `skills/engineering-judgement/SKILL.md` match the changed files.
+- [ ] Repository checks, unit tests, and advisory prose lint pass.

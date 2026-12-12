@@ -1,364 +1,186 @@
-# Writing examples and judgment
+# Writing Examples and Judgment
 
-These are fictional input-output cases, not reports of work performed.
-Each case supplies the context that the rewrite may use.
-The expected output shows one acceptable application, not the only acceptable wording.
-Explanations outside the output are guidance for the model, not text to append to the user's document.
-
-For each case:
-
-1. Identify the task: edit supplied prose, answer from evidence, or request missing information.
-2. Identify what the reader already knows and what the source actually supplies.
-3. Write the requested output without borrowing facts from another case.
-4. Check for added or lost claims, changed certainty, and altered exact data.
-
-Do not force every response into these examples' structure.
-The labels below make the examples inspectable; they are not a response template.
+These are fictional input-output cases, not reports of real work. Each case
+supplies the exact facts the rewrite may use and shows one acceptable outcome,
+not the only wording.
 
 ## 1. Remove empty framing from a pull request description
 
 Task: Copyedit the description. Return only the revised text.
-
 Context: The reviewer knows the upload client. No other facts are supplied.
 
 Draft:
-
 > This is not just a retry limit. It is a commitment to reliability.
 > The client stops after three failed attempts.
 > This pivotal change highlights our focus on robust engineering.
-> That is the real win.
 
 Expected output:
-
 > The client stops after three failed attempts.
 
-Judgment: The specific behavior survives. The slogans add no behavior or evidence.
-Do not add claims about reduced traffic, fewer outages, or passing tests.
-No independent investigation is needed for this copyedit.
+Judgment: Keep the concrete behavior and delete unsupported slogans. Do not add
+unverified claims about latency, outages, or tests.
 
 ## 2. Keep a contrast that explains a real boundary
 
-Task: Edit a configuration note for developers.
-
-Context: The setting changes retry count only. It does not change per-attempt timeout.
-The draft accurately states both facts.
+Task: Copyedit a configuration note for developers.
+Context: The setting changes retry count only, not per-attempt timeout.
 
 Draft:
-
 > The setting changes the retry limit, not the timeout for each attempt.
 
 Expected output:
-
 > The setting changes the retry limit, not the timeout for each attempt.
 
-Judgment: Leave it unchanged.
-Both halves carry information the reader needs.
-The humanizer guidance removes empty contrasts, not all negative constructions.
-Do not manufacture an edit to show that the skill ran.
+Judgment: Leave clear, accurate wording unchanged. Both halves carry needed
+information.
 
-## 3. Answer a thread without repeating its history
+## 3. Cut minimizers, dummy subjects, Latin abbreviations, and vague links
 
-Task: Shorten a reply to a colleague who asked, "Should I retry the upload?"
-
-Context: The colleague already described the failure.
-They can check the destination for the file.
-No one has established whether the upload reached the destination.
+Task: Rewrite a developer how-to step.
+Context: Developers must run `node tools/trace.mjs analyze trace.json` after exporting a Chromium trace. Reference docs live at `https://example.com/determinism`.
 
 Draft:
-
-> The upload investigation is currently focused on the failed upload you reported.
-> You asked whether you should retry.
-> Let's break down the next step.
-> Before retrying, check whether the file arrived.
-> If it is already there, do not upload it again.
+> There is a simple CLI you can utilize to easily analyze traces (e.g. Chromium exports, etc.). Just click [here](https://example.com/determinism) for details, then simply run `node tools/trace.mjs analyze trace.json`.
 
 Expected output:
+> Run `node tools/trace.mjs analyze trace.json` to inspect a Chromium trace export. See the [determinism contract](https://example.com/determinism) for supported formats and exit codes.
 
-> Check whether the file arrived before retrying. If it is already there, do not upload it again.
+Judgment: Remove `There is`, `utilize`, `easily`, `Just`, `simply`, `e.g.`,
+`etc.`, and `[here]`. Lead with the action in second-person imperative and name
+the link destination.
 
-Judgment: Lead with the action.
-Keep the condition that prevents a duplicate upload.
-Do not assert that the file is missing just because the upload reported failure.
-Do not append a greeting, recap, or offer to continue.
+## 4. Write a three-part error message
 
-## 4. Improve vague prose without inventing a plan
-
-Task: Copyedit a status update.
-
-Context: A mitigation plan is approved.
-Its steps are not supplied, and the reader did not ask for operational instructions.
+Task: Rewrite a CLI error message for a file overwrite refusal.
+Context: Writing `report.json` stopped because the file already exists. Passing `--force` overwrites it, or the user can pass a different `--output` path.
 
 Draft:
-
-> We will operationalize a comprehensive mitigation strategy to facilitate restoration of service availability.
+> Error: Output operation failed. Please check your file settings.
 
 Expected output:
+> Cannot write `report.json` because the file already exists. Pass `--force` to overwrite it or specify another `--output` path.
 
-> We will carry out the mitigation plan to restore service.
+Judgment: State (1) what failed (`report.json`), (2) why (`already exists`),
+and (3) the concrete next step (`--force` or another `--output`).
 
-Judgment: The sentence becomes readable but remains general.
-That is an honest limit, not a reason to invent detail.
-Do not substitute "restore the previous version"; no rollback method was supplied.
-Do not ask for the plan merely to complete this wording edit.
-An execution request would require the actual steps and safeguards.
+## 5. Separate mixed document modes (How-to vs. Explanation)
 
-## 5. Explain an incident using supplied evidence
-
-Task: Rewrite an incident update for the engineering lead.
-Explain the likely mechanism and current verification limit.
-Do not request approval or propose a recovery plan.
-
-Supplied facts:
-
-- After deployment `a3f9c1`, checkout p99 rose from 180 ms to 640 ms.
-- The caller's timeout is 500 ms.
-- The diff changes two stock checks from parallel execution to sequential execution.
-- No other possible causes have been checked.
-- The engineering lead knows what p99, timeout, and stock checks mean.
+Task: Rewrite a runbook entry that tangles architecture backstory into an incident step.
+Context: To roll back, the on-call engineer runs `deployctl rollback --release <id>` and checks `/healthz` returns HTTP 200. History of the deployment pipeline lives at `https://example.com/deploy-architecture`.
 
 Draft:
-
-> The deployment definitely caused the slowdown.
-> Checkout is now much slower, highlighting the importance of performance.
-> We should optimize the calls.
+> In 2024 we migrated from mutable VMs to immutable blue-green builds so rollbacks would be safer. When a bad release happens, there are several things to know about how traffic shifts. You should run `deployctl rollback --release <id>` and make sure `/healthz` is healthy.
 
 Expected output:
-
-> Checkout p99 rose from 180 ms to 640 ms after deployment `a3f9c1`, exceeding the caller's 500 ms timeout.
+> To roll back a failed release:
 >
-> The deployment changed two stock checks from parallel to sequential execution.
-> Running them one after the other may explain the increase, but other possible causes have not been checked.
+> 1. Run `deployctl rollback --release <id>`.
+> 2. Verify that `/healthz` returns HTTP `200`.
+>
+> For pipeline architecture and traffic-shifting details, see [Deployment architecture](https://example.com/deploy-architecture).
 
-Judgment: The supplied evidence supports a mechanism, not a proven cause.
-Correct "definitely" because it conflicts with the stated investigation limits.
-Keep the measurements and deployment identifier unchanged.
-Do not explain terms the reader knows.
-Do not invent a timestamp, rollback recommendation, owner, or approval deadline.
+Judgment: Keep the how-to focused on goal, numbered steps, and verification;
+link out to architectural explanation instead of delaying the action.
 
-## 6. Preserve the strength of an author's claim
+## 6. Open an engineering post with concrete problem and stakes
 
-Task: Copyedit an internal design note. Do not fact-check it.
-
-Context: The author supplies the following behavior as a fact.
-No contradictory evidence is supplied.
+Task: Rewrite the opening of an engineering blog post.
+Context: Filtering a 10,000-row list blocked the main thread for 140 ms because every keystroke rescanned all rows synchronously. Moving filtering onto a precomputed trigram index cut main-thread busy time to 22 ms in the benchmark trace. Memory overhead has not been measured above 50,000 rows.
 
 Draft:
-
-> The cache serves as a storage layer that maintains immutable objects.
-> Each object is identified by a hash of its contents.
+> Let's dive into how we transformed list filtering! Performance is critical for modern web apps. We leveraged innovative indexing strategies to deliver a seamless, blazing-fast experience for users.
 
 Expected output:
+> Filtering a 10,000-row list blocked the main thread for 140 ms on every keystroke because the client rescanned every row synchronously.
+>
+> Building a precomputed trigram index reduced main-thread busy time to 22 ms on the same benchmark trace. Memory overhead above 50,000 rows has not been measured yet.
 
-> The cache stores immutable objects. Each object is identified by a hash of its contents.
+Judgment: Lead with concrete numbers and the exact mechanism. Cut staged
+openings and marketing praise, and keep the unmeasured memory bound visible.
 
-Judgment: Simplify the verbs while preserving both claims.
-Do not add "may" merely because the draft has no citation.
-Do not claim that immutability proves coordination-free access or guarantees that every old version remains available.
-A copyedit preserves supplied facts; it does not certify the design.
+## 7. Replace nested conditional prose with an `If / Then` table
 
-## 7. Explain a term only when this reader needs it
-
-Task: Rewrite a help paragraph for someone unfamiliar with storage terminology.
-
-Supplied facts:
-
-- The product identifies each stored file using a hash calculated from its contents.
-- This is called content-addressed storage.
-- A changed file gets a new identifier.
-- No facts about retention, access control, or coordination are supplied.
+Task: Rewrite a CLI exit-code explanation.
+Context: Exit `0` means analysis completed; exit `1` means `--strict` found adverse or incomplete results; exit `2` means invalid input or flags; exit `3` means `--output` already exists without `--force`.
 
 Draft:
-
-> The product leverages content-addressed storage to facilitate identifier generation and handles mutations through distinct identifiers.
+> The command returns 0 if analysis completes, unless `--strict` is passed and there are adverse or incomplete results, in which case it returns 1, while invalid inputs or bad flags return 2 and if the output file exists without `--force` it returns 3.
 
 Expected output:
+> | Exit code | Meaning |
+> |---|---|
+> | `0` | Analysis completed (check `status` in output). |
+> | `1` | `--strict` found adverse or incomplete results. |
+> | `2` | Input, format, or CLI flags are invalid. |
+> | `3` | `--output` already exists and `--force` was omitted. |
 
-> The product identifies each stored file using a hash, a value calculated from the file's contents.
-> This is called content-addressed storage. If the file changes, it gets a new identifier.
+Judgment: Scannable tables eliminate nested clauses and prevent misreading
+conditions.
 
-Judgment: Explain the unfamiliar term without losing its searchable name.
-Do not promise that old files are retained forever.
-For a storage engineer, the explanation of "hash" may be unnecessary.
+## 8. Report completion honestly within verified evidence
 
-## 8. Preserve uncertainty without adding an investigation history
-
-Task: Copyedit a performance note.
-
-Context: Retries are one possible explanation for the delay.
-No information about trace review or monitoring quality is supplied.
+Task: Reply to a developer after changing `UploadClient`.
+Context: `UploadClient` now stops after three failed attempts. `go test ./internal/upload` exited `0`. No integration test or live-service check ran.
 
 Draft:
-
-> The delay could potentially possibly be linked to retries, highlighting the importance of robust monitoring.
+> All done! Everything works seamlessly now with our robust upload client.
 
 Expected output:
+> Integration tests and live-service checks have not run yet.
+>
+> `UploadClient` now stops after three failed attempts, and `go test ./internal/upload` passed.
 
-> The delay may be related to retries.
+Judgment: Put verification limits before good news. Unit tests do not prove
+live-service behavior.
 
-Judgment: Keep the hypothesis uncertain and remove stacked hedges.
-Do not write "we have not checked the request trace"; that invents a check's status.
-Do not strengthen "related to" into "caused by."
-The monitoring rider adds unsupported significance rather than a concrete finding.
+## 9. Explain an incident without overstating causation
 
-## 9. Match a writer's voice without creating a personal history
-
-Task: Rewrite a release-planning reply in the writer's plain, conversational voice.
-
-Voice sample:
-
-> I'd rather ship the smaller change first. We can take the rest next week.
-
-Supplied intent: The writer prefers a smaller release so the team has time to check support requests.
-The writer supplied no personal history about earlier launches.
+Task: Rewrite an incident update for an engineering lead.
+Context: After deploy `a3f9c1`, checkout p99 rose from 180 ms to 640 ms (caller timeout is 500 ms). The diff changed two stock checks from parallel to sequential. Other causes have not been checked.
 
 Draft:
-
-> Honestly? It's not about doing less. It's about doing what matters.
-> I've seen big launches overwhelm support teams too many times.
-> My preference is a smaller release that gives us time to check support requests.
+> Deploy `a3f9c1` definitely caused the checkout outage, highlighting the importance of latency monitoring.
 
 Expected output:
+> Checkout p99 rose from 180 ms to 640 ms after deploy `a3f9c1`, exceeding the caller's 500 ms timeout.
+>
+> The diff changed two stock checks from parallel to sequential execution. That change may explain the increase, but other possible causes have not been checked.
 
+Judgment: Preserve exact measurements and commit ID; downgrade `definitely` to
+match the unverified investigation scope.
+
+## 10. Keep voice without inventing personal history
+
+Task: Rewrite a release-planning reply matching the writer's direct conversational voice (`"I'd rather ship the smaller change first."`).
+Context: The writer prefers a smaller release so the team has time to watch support requests. No personal history about past launches was supplied.
+
+Draft:
+> Honestly? It's not about doing less. I've seen big launches overwhelm support teams too many times. My preference is a smaller release to check support requests.
+
+Expected output:
 > I'd prefer the smaller release so we have time to check support requests.
 
-Judgment: The contraction and direct preference match the sample.
-The supplied context identifies the personal-history claim as unsupported, so omit it.
-In an ordinary memoir edit, do not assume a supplied experience is invented.
-Do not borrow "next week" from the voice sample; it demonstrates style, not this release's schedule.
+Judgment: Match contraction and tone without fabricating personal anecdotes.
 
-## 10. Choose formatting for the reader's task
+## 11. Preserve exact data, commands, and redactions byte-for-byte
 
-Task: Rewrite instructions for a reviewer who must complete three checks.
-
-Context: All three checks are required before approval.
-The reviewer performs them separately.
+Task: Copyedit a troubleshooting note. Leave code and logs untouched.
+Context: A credential was redacted. The log does not prove why authorization failed.
 
 Draft:
-
-> This comprehensive review delivers confidence, clarity, and peace of mind.
-> **Schema Validation:** Validate the schema.
-> **Permission Validation:** Check the requested permissions.
-> **Checksum Verification:** Verify the checksum.
-> These checks must be completed before approval.
-
-Expected output:
-
-> Before approving:
->
-> 1. Validate the schema.
-> 2. Check the requested permissions.
-> 3. Verify the checksum.
-
-Judgment: The checklist helps the reviewer act.
-Three real checks remain three checks; the humanizer rule does not require shortening every list.
-Remove redundant bold labels and unsupported praise.
-Do not collapse these instructions into a paragraph just to avoid formatting.
-
-## 11. Report completion only as far as the supplied results allow
-
-Task: Write a completion reply to the developer who requested the change.
-
-Supplied facts:
-
-- `UploadClient` now stops after three failed attempts.
-- `go test ./internal/upload` exited with code 0.
-- No integration test or live-service check was run.
-- The reader knows `UploadClient` and the test command.
-
-Draft:
-
-> All done! Everything works seamlessly now.
-> We have delivered a robust upload experience.
-
-Expected output:
-
-> The retry-limit change has not been checked with integration tests or against the live service.
->
-> `UploadClient` now stops after three failed attempts.
-> `go test ./internal/upload` passed.
-
-Judgment: Put the verification limit before the success claim.
-The passing command supports a test result, not a claim about production behavior.
-Do not invent a reason the other checks were not run.
-Without these supplied results, the model could not turn "All done" into a verified completion report.
-
-## 12. Keep an operational warning explicit
-
-Task: Rewrite the warning shown before an operator confirms cleanup.
-
-Supplied facts:
-
-- Cleanup permanently deletes the selected backup.
-- The operation cannot be undone.
-- The interface requires explicit confirmation before proceeding.
-
-Draft:
-
-> This cleanup may affect backup availability.
-> Proceed to enjoy a cleaner workspace.
-
-Expected output:
-
-> This cleanup permanently deletes the selected backup and cannot be undone.
-> Confirm that you want to delete this backup.
-
-Judgment: The supplied facts justify replacing the misleading "may affect" wording.
-Do not soften permanent deletion into "cleanup" alone.
-If permanence were unknown, clarify that consequence before finalizing a confirmation warning.
-Do not infer permanent deletion from the original sentence by itself.
-
-## 13. Make a business decision clear without inventing its terms
-
-Task: Rewrite an email requesting a vendor decision.
-
-Supplied facts:
-
-- The reader must choose the standard renewal or a pilot.
-- The pilot has a smaller initial commitment and requires another review in three months.
-- Usage has not been measured.
-- Procurement needs the choice by 2026-10-09 to submit the order.
-- The writer recommends the pilot while usage is unknown.
-
-Draft:
-
-> We should align on the next steps for the vendor process.
-> The pilot represents a compelling opportunity to optimize our strategic flexibility.
-> Please advise at your earliest convenience.
-
-Expected output:
-
-> Please choose the standard renewal or the pilot by 2026-10-09 so procurement can submit the order.
->
-> I recommend the pilot because it requires a smaller initial commitment while usage is still unknown.
-> It also requires another review in three months.
-
-Judgment: The request, recommendation, reason, and tradeoff all come from supplied facts.
-Do not invent prices, savings, an approval, or an owner.
-Without the supplied context, only a general wording edit would be possible.
-
-## 14. Preserve exact data while editing the surrounding prose
-
-Task: Copyedit a troubleshooting note. Leave the command and log unchanged.
-
-Context: A credential has already been redacted.
-The log does not establish why authorization failed.
-
-Draft:
-
-> To facilitate troubleshooting, utilize the following command:
+> In order to facilitate troubleshooting, utilize the following command:
 >
 > ```sh
 > go test ./internal/upload
 > ```
 >
-> The following log entry serves as an illustration of the failure:
+> The log below serves as an illustration:
 >
 > ```text
 > 2026-10-06T14:02:00Z ERROR upload failed Authorization=[REDACTED: credential]
 > ```
 
 Expected output:
-
 > Run:
 >
 > ```sh
@@ -371,90 +193,21 @@ Expected output:
 > 2026-10-06T14:02:00Z ERROR upload failed Authorization=[REDACTED: credential]
 > ```
 
-Judgment: Preserve the command, timestamp, error text, and redaction byte-for-byte.
-Do not claim that the command passed or that the credential expired.
-The labels help distinguish a command from captured output; they are not decorative.
+Judgment: Cut filler around exact artifacts while keeping commands, timestamps,
+error strings, and redactions byte-for-byte identical.
 
-## 15. Return only the requested artifact
+## 12. Unpack noun stacks and keep helpful connecting words
 
-Task: Edit a commit message describing the three-attempt upload limit.
-Return only the message.
-
-Context: The draft names the change.
-No other implementation details or test results are supplied.
+Task: Rewrite two technical notes for a developer new to the codebase.
+Context: (a) When retries run out, the client hides the upstream authentication error. (b) A patch suggested by the reviewer failed for an unknown reason.
 
 Draft:
-
-> Here is a concise commit message:
->
-> Limit uploads to three attempts
->
-> Let me know if you want another version.
+> (a) The retry budget exhaustion path masks upstream auth failure.
+> (b) The patch the reviewer suggested failed.
 
 Expected output:
+> (a) When retries run out, the client hides the upstream authentication error.
+> (b) The patch that the reviewer suggested failed.
 
-> Limit uploads to three attempts
-
-Judgment: Remove the chat wrapper and closing offer.
-Do not add an explanation of the edits, a status line, test results, or facts absent from the supplied context.
-
-## 16. Use more words when they reduce the reader's effort
-
-Task: Rewrite a technical note for a developer unfamiliar with the failure path.
-
-Supplied facts:
-
-- The code retries a request.
-- When the retries run out, the code hides the upstream authentication error.
-- No facts about the cause of the authentication error are supplied.
-
-Draft:
-
-> The retry budget exhaustion path masks upstream auth failure.
-
-Expected output:
-
-> When the retries run out, the code hides the upstream authentication error.
-
-Judgment: The rewrite uses more words but makes the condition, actor, and action explicit.
-Do not compress the noun stack merely to minimize word count.
-Do not claim that the credentials expired or that the retries caused the authentication error.
-
-## 17. Keep connecting words that help the reader parse a sentence
-
-Task: Copyedit a test-result note.
-
-Context: A reviewer suggested a patch. That patch failed.
-No reason for the failure is supplied.
-
-Draft:
-
-> The patch the reviewer suggested failed.
-
-Expected output:
-
-> The patch that the reviewer suggested failed.
-
-Judgment: Adding "that" helps the reader see where the description of the patch begins.
-Do not treat every optional word as waste or require "that" in every sentence.
-Do not invent a cause of the failure.
-
-## 18. Keep familiar technical expressions when they are clear
-
-Task: Copyedit a note for developers who already use the term "connection pool."
-
-Context: The connection pool rejects new requests after it reaches its limit.
-No measurements or implementation details are supplied.
-
-Draft:
-
-> The connection pool rejects new requests when it reaches its limit.
-
-Expected output:
-
-> The connection pool rejects new requests when it reaches its limit.
-
-Judgment: Leave the sentence unchanged.
-The noun phrase and the action are familiar and clear to this audience.
-Do not expand every noun compound or replace every inanimate subject with a human actor.
-Language patterns associated with difficulty are review signals, not universal defects.
+Judgment: Spend a few extra words when they remove noun-stack decoding or
+garden-path parsing. Do not invent why authentication or the patch failed.
